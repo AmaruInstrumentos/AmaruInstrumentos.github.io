@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amaru Instrumentos — Catálogo Maestro de Recursos, Marca y Oficio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Paleta extraída de los materiales reales de Amaru Instrumentos */
+      --parchment: #F3ECE1;
+      --parchment-deep: #E8DEC9;
+      --surface: #FAF6EE;
+      --walnut: #2D1B12;
+      --walnut-soft: #4A2F20;
+      --secuoya: #9E5536;
+      --secuoya-dark: #7A3D23;
+      --alerce: #D8B794;
+      --brass: #B8934A;
+      --crimson: #B92B27;
+      --plum: #7A2E6E;
+      --cobalt: #24539E;
+      --mustard: #D4A12A;
+      --charcoal: #1B1715;
+      --muted: #6E584B;
+      --line: rgba(45, 27, 18, 0.14);
+      --line-strong: rgba(45, 27, 18, 0.28);
+
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-label: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --shadow-card: 0 10px 28px -12px rgba(45, 27, 18, 0.18);
+      --shadow-lift: 0 22px 44px -16px rgba(45, 27, 18, 0.28);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background-color: var(--parchment);
+      color: var(--walnut);
+      font-family: var(--font-body);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Textura sutil de papel artesanal / veta */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3vw, 40px);
+    }
+
+    /* Divisor característico inspirado en la costura pirograbada de las kalimbas Amaru */
+    .stitch-divider {
+      height: 14px;
+      width: 100%;
+      margin: 44px 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14' viewBox='0 0 24 14'%3E%3Cpath d='M0 7 H6 M6 2 V12 M6 2 H14 V12 M14 7 H24' fill='none' stroke='%234A2F20' stroke-opacity='0.35' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+
+    /* Navegación superior sobria */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(243, 236, 225, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--walnut);
+    }
+    .brand-mini img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--brass);
+    }
+    .brand-mini-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+      display: block;
+      line-height: 1.1;
+    }
+    .brand-mini-sub {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.72rem;
+      color: var(--secuoya);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-links a, .btn-selection-toggle {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--walnut-soft);
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-links a:hover {
+      color: var(--walnut);
+      background: rgba(158, 85, 54, 0.1);
+    }
+    .btn-selection-toggle {
+      background: var(--walnut);
+      color: var(--parchment);
+      border-color: var(--walnut);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn-selection-toggle:hover {
+      background: var(--secuoya-dark);
+      border-color: var(--secuoya-dark);
+    }
+    .sel-badge {
+      background: var(--brass);
+      color: var(--charcoal);
+      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* HERO EDITORIAL ASIMÉTRICO */
+    .hero {
+      padding: clamp(32px, 5vw, 68px) 0 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secuoya);
+      margin-bottom: 14px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--brass);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 4.6vw, 4.1rem);
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      margin: 0 0 18px;
+      color: var(--walnut);
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--secuoya);
+      font-weight: 400;
+    }
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--walnut-soft);
+      max-width: 58ch;
+      margin: 0 0 28px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 14px 14px 12px;
+      box-shadow: 0 4px 14px -8px rgba(45, 27, 18, 0.12);
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--walnut);
+    }
+    .stat-lbl {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+      display: block;
+    }
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+    .hero-meta-strip strong { color: var(--walnut); }
+
+    .hero-collage {
+      position: relative;
+      display: grid;
+      gap: 14px;
+    }
+    .hero-sign-frame {
+      background: var(--charcoal);
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      border: 1px solid rgba(184, 147, 74, 0.45);
+      box-shadow: var(--shadow-lift);
+      overflow: hidden;
+    }
+    .hero-sign-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+    .hero-duo {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 14px;
+    }
+    .hero-photo {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--charcoal);
+      cursor: pointer;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow-card);
+    }
+    .hero-photo.tall { aspect-ratio: 4 / 5; }
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .hero-photo:hover img { transform: scale(1.04); }
+    .hero-photo-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 24px 12px 10px;
+      background: linear-gradient(to top, rgba(27, 23, 21, 0.88), transparent);
+      color: #FAF6EE;
+      font-family: var(--font-label);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+
+    /* ENCABEZADOS DE SECCIÓN */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .sec-num {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.82rem;
+      color: var(--secuoya);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .sec-head h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.45rem);
+      line-height: 1.1;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .sec-desc {
+      max-width: 52ch;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin: 0;
+    }
+
+    /* IDENTIDAD DE MARCA: 4 ACTIVOS + PALETA + TIPOGRAFÍA */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    .brand-asset-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .brand-asset-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lift);
+    }
+    .brand-asset-thumb {
+      background: var(--charcoal);
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      cursor: pointer;
+      position: relative;
+    }
+    .brand-asset-thumb.light-bg { background: #EAE0CF; }
+    .brand-asset-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .brand-asset-body {
+      padding: 15px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .brand-asset-tag {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      font-size: 0.74rem;
+      color: var(--secuoya);
+      font-weight: 700;
+    }
+    .brand-asset-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.06rem;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .brand-asset-body p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* PALETA + TIPOGRAFÍA */
+    .dna-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      margin: 0 0 6px;
+    }
+    .panel-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0 0 18px;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 10px;
+    }
+    .swatch {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #FFFDF9;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .swatch:hover {
+      transform: translateY(-2px);
+      border-color: var(--secuoya);
+    }
+    .swatch-color {
+      height: 54px;
+      width: 100%;
+      display: block;
+    }
+    .swatch-info {
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .swatch-name {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--walnut);
+      line-height: 1.2;
+    }
+    .swatch-hex {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .swatch-role {
+      font-size: 0.69rem;
+      color: var(--secuoya);
+    }
+
+    .type-specimens {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .type-row {
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      background: var(--parchment);
+      border: 1px solid var(--line);
+    }
+    .type-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.74rem;
+      color: var(--secuoya);
+      margin-bottom: 6px;
+    }
+    .sample-display {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--walnut);
+    }
+    .sample-label {
+      font-family: var(--font-label);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--walnut);
+    }
+    .sample-body {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--walnut-soft);
+    }
+
+    /* LÍNEAS DE PRODUCTO */
+    .product-lines {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .pline-card {
+      background: var(--charcoal);
+      color: var(--parchment);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1px solid rgba(184, 147, 74, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pline-kicker {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.75rem;
+      color: var(--brass);
+    }
+    .pline-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      margin: 4px 0 8px;
+      color: #FAF6EE;
+    }
+    .pline-card p {
+      font-size: 0.85rem;
+      color: rgba(243, 236, 225, 0.82);
+      margin: 0;
+    }
+    .pline-foot {
+      padding-top: 10px;
+      border-top: 1px solid rgba(243, 236, 225, 0.14);
+      font-family: var(--font-label);
+      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+      color: var(--alerce);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* BARRA DE FILTROS DEL CATÁLOGO */
+    .catalog-controls {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1 1 280px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: var(--parchment);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--walnut);
+      outline: none;
+    }
+    .search-box input:focus {
+      border-color: var(--secuoya);
+      background: #FFFDF9;
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--walnut-soft);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .ctrl-btn:hover { background: rgba(158, 85, 54, 0.1); }
+    .ctrl-btn.active {
+      background: var(--walnut);
+      color: var(--parchment);
+      border-color: var(--walnut);
+    }
+    .ctrl-btn.star-btn.active {
+      background: var(--secuoya);
+      border-color: var(--secuoya);
+      color: #FFFDF9;
+    }
+
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--parchment);
+      color: var(--walnut-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .cat-pill:hover {
+      border-color: var(--secuoya);
+      color: var(--walnut);
+    }
+    .cat-pill.active {
+      background: var(--secuoya);
+      border-color: var(--secuoya);
+      color: #FAF6EE;
+    }
+    .cat-pill .cnt {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(45, 27, 18, 0.1);
+    }
+    .cat-pill.active .cnt { background: rgba(255, 255, 255, 0.22); }
+
+    .results-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .results-bar strong { color: var(--walnut); }
+
+    /* GRILLA DE TARJETAS DE RECURSOS */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .asset-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .asset-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lift);
+      border-color: rgba(158, 85, 54, 0.45);
+    }
+    .asset-card.selected {
+      border: 2px solid var(--secuoya);
+    }
+    .media-stage {
+      position: relative;
+      background: var(--charcoal);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .media-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+      transition: transform 0.4s ease;
+    }
+    .media-stage.contain img {
+      object-fit: contain;
+      padding: 10px;
+    }
+    .asset-card:hover .media-stage img { transform: scale(1.03); }
+    .media-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #110E0D;
+      display: block;
+    }
+    .stage-badges {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      backdrop-filter: blur(6px);
+    }
+    .badge-id {
+      background: rgba(27, 23, 21, 0.82);
+      color: var(--alerce);
+    }
+    .badge-star {
+      background: var(--secuoya);
+      color: #FFFDF9;
+    }
+    .badge-video {
+      background: var(--crimson);
+      color: #FFFDF9;
+    }
+    .badge-res {
+      background: rgba(27, 23, 21, 0.78);
+      color: #FAF6EE;
+    }
+
+    .card-body {
+      padding: 16px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      color: var(--secuoya);
+      font-weight: 700;
+    }
+    .card-kicker span.date { color: var(--muted); font-weight: 600; }
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      line-height: 1.24;
+      margin: 0;
+      color: var(--walnut);
+    }
+    .card-desc {
+      font-size: 0.86rem;
+      color: var(--walnut-soft);
+      margin: 0;
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--parchment);
+      border: 1px solid var(--line);
+      color: var(--walnut-soft);
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 10px;
+      padding: 10px 12px;
+      background: var(--parchment);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      font-size: 0.76rem;
+    }
+    .spec-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .spec-k {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+    .spec-v {
+      color: var(--walnut);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .usage-note {
+      font-size: 0.8rem;
+      color: var(--walnut);
+      background: rgba(184, 147, 74, 0.14);
+      border-left: 3px solid var(--brass);
+      padding: 7px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 0;
+    }
+    .usage-note strong {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--secuoya-dark);
+      margin-right: 4px;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .act-btn {
+      flex: 1 1 auto;
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--walnut);
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .act-btn:hover {
+      background: var(--walnut);
+      color: var(--parchment);
+      border-color: var(--walnut);
+    }
+    .act-btn.primary {
+      background: var(--walnut);
+      color: var(--parchment);
+      border-color: var(--walnut);
+    }
+    .act-btn.primary:hover {
+      background: var(--secuoya);
+      border-color: var(--secuoya);
+    }
+    .act-btn.is-sel {
+      background: var(--secuoya);
+      color: #FFFDF9;
+      border-color: var(--secuoya);
+    }
+
+    /* VISTA TABLA TÉCNICA */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
+    }
+    table.tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.83rem;
+    }
+    .tech-table th {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.76rem;
+      text-align: left;
+      padding: 12px 12px;
+      background: var(--parchment-deep);
+      color: var(--walnut);
+      border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
+    }
+    .tech-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    .tech-table tr:hover td { background: rgba(158, 85, 54, 0.05); }
+    .tbl-thumb {
+      width: 56px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 5px;
+      background: var(--charcoal);
+      cursor: pointer;
+      display: block;
+    }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* LIGHTBOX MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 14, 11, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(12px, 3vw, 32px);
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-shell {
+      width: min(1160px, 100%);
+      max-height: 92vh;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(184, 147, 74, 0.4);
+    }
+    .modal-media {
+      background: #120E0C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 360px;
+      max-height: 92vh;
+      padding: 18px;
+    }
+    .modal-media img, .modal-media video {
+      max-width: 100%;
+      max-height: 84vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .modal-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(27, 23, 21, 0.75);
+      color: #FAF6EE;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-nav:hover { background: var(--secuoya); border-color: var(--secuoya); }
+    .modal-nav.prev { left: 14px; }
+    .modal-nav.next { right: 14px; }
+
+    .modal-side {
+      padding: 22px 24px;
+      overflow-y: auto;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: var(--parchment);
+      color: var(--walnut);
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: var(--walnut); color: var(--parchment); }
+    .modal-side h3 {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .modal-kv {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--parchment);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line);
+      font-size: 0.78rem;
+    }
+    .modal-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      background: var(--parchment-deep);
+      padding: 8px 10px;
+      border-radius: 6px;
+      word-break: break-all;
+      color: var(--walnut);
+    }
+
+    /* PANEL LATERAL DE PRESELECCIÓN */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(400px, 92vw);
+      height: 100vh;
+      z-index: 90;
+      background: var(--surface);
+      border-left: 2px solid var(--brass);
+      box-shadow: -16px 0 44px rgba(27, 23, 21, 0.25);
+      transition: right 0.28s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { right: 0; }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--parchment);
+    }
+    .drawer-head h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .drawer-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drawer-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px;
+      background: var(--parchment);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+    .drawer-item img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 6px;
+      background: var(--charcoal);
+    }
+    .drawer-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+      background: var(--parchment);
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(24px);
+      background: var(--charcoal);
+      color: var(--parchment);
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--brass);
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      margin-top: 64px;
+      background: var(--charcoal);
+      color: var(--parchment);
+      padding: 36px 0 42px;
+      border-top: 3px solid var(--brass);
+    }
+    .foot-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .foot-brand {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      margin: 0 0 6px;
+    }
+    .foot-note {
+      font-size: 0.84rem;
+      color: rgba(243, 236, 225, 0.72);
+      margin: 0;
+      max-width: 62ch;
+    }
+    .btn-print {
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--brass);
+      background: transparent;
+      color: var(--alerce);
+      cursor: pointer;
+    }
+    .btn-print:hover { background: var(--brass); color: var(--charcoal); }
+
+    @media (max-width: 1040px) {
+      .hero, .dna-split { grid-template-columns: 1fr; }
+      .brand-grid, .product-lines { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modal-shell { grid-template-columns: 1fr; max-height: 94vh; }
+      .modal-media { max-height: 46vh; min-height: 240px; }
+      .modal-side { max-height: 48vh; }
+    }
+    @media (max-width: 620px) {
+      .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brand-grid, .product-lines, .catalog-grid { grid-template-columns: 1fr; }
+      .hero-duo { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .catalog-controls, .card-actions, .drawer, .modal-backdrop, .btn-print { display: none !important; }
+      body { background: #FFF; }
+      .asset-card, .panel { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand-mini" href="#inicio">
+        <img src="recursos/02_marca_y_logotipos/sello_circular_amaru_hecho_en_chile_CmCDmzYLvmn.png" alt="Sello Amaru" />
+        <div>
+          <span class="brand-mini-title">Amaru Instrumentos</span>
+          <span class="brand-mini-sub">Catálogo Maestro de Recursos · Villarrica, Chile</span>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#identidad">Marca &amp; ADN</a>
+        <a href="#lineas">Instrumentos</a>
+        <a href="#catalogo">Banco de Recursos (46)</a>
+        <button class="btn-selection-toggle" id="openDrawerBtn" type="button">
+          Mi Selección <span class="sel-badge" id="selCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="inicio">
+    <!-- PORTADA EDITORIAL -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Archivo Oficial de Lutería · @amaru_instrumentos</div>
+        <h1>Madera nativa, cuero y <em>oficio vivo</em> del sur de Chile.</h1>
+        <p class="hero-lead">
+          Catálogo interactivo que reúne los <strong>46 recursos rescatados</strong> de
+          <strong>Amaru Instrumentos</strong> (taller de Orlando Ortiz en Villarrica, La Araucanía):
+          primeros planos en alta resolución de panderos cuequeros, kalimbas y tambores de lengüetas,
+          los 4 activos gráficos físicos de la marca, procesos de taller y los 7 Reels completos con audio.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-num">46</div>
+            <span class="stat-lbl">Recursos totales</span>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">39</div>
+            <span class="stat-lbl">Imágenes HD/PNG</span>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">7</div>
+            <span class="stat-lbl">Reels MP4</span>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">21</div>
+            <span class="stat-lbl">★ Piezas clave</span>
+          </div>
+        </div>
+
+        <div class="hero-meta-strip">
+          <span><strong>Artesano:</strong> Orlando Ortiz</span>
+          <span><strong>Origen:</strong> Villarrica · Huincacara, IX Región</span>
+          <span><strong>Peso total archivo:</strong> 32.0 MB</span>
+          <span><strong>Venta online:</strong> Mercado Libre · Ref. Pandero \$32.000 CLP</span>
+        </div>
+      </div>
+
+      <div class="hero-collage">
+        <div class="hero-sign-frame">
+          <img src="recursos/02_marca_y_logotipos/letrero_tallado_amaru_instrumentos_recorte_DBCQq5Xy_-D.png"
+               alt="Letrero tallado en madera Amaru Instrumentos" />
+        </div>
+        <div class="hero-duo">
+          <div class="hero-photo" onclick="openModalByPath('recursos/01_primeros_planos_productos/panderos_cuequeros/2024-09-16_pandero_cuequero_cuero_chivo_congrio_HD_C__XwmEyPXK.jpg')">
+            <img src="recursos/01_primeros_planos_productos/panderos_cuequeros/2024-09-16_pandero_cuequero_cuero_chivo_congrio_HD_C__XwmEyPXK.jpg"
+                 alt="Pandero cuequero en cuero de chivo y congrio" />
+            <div class="hero-photo-cap">★ Pandero Cuequero · 2040×1530 px</div>
+          </div>
+          <div class="hero-photo tall" onclick="openModalByPath('recursos/01_primeros_planos_productos/kalimbas/2022-12-11_kalimbas_lingue_alerce_primer_plano_CmCDmzYLvmn.jpg')">
+            <img src="recursos/01_primeros_planos_productos/kalimbas/2022-12-11_kalimbas_lingue_alerce_primer_plano_CmCDmzYLvmn.jpg"
+                 alt="Kalimbas en madera de lingue y alerce" />
+            <div class="hero-photo-cap">★ Kalimbas Lingue &amp; Alerce</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stitch-divider" aria-hidden="true"></div>
+
+    <!-- SECCIÓN 1: IDENTIDAD DE MARCA, ACTIVOS FÍSICOS, PALETA Y TIPOGRAFÍA -->
+    <section id="identidad">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">01 · Identidad de Marca &amp; Estilo Visual</span>
+          <h2>Los 4 Activos Gráficos Reales de Amaru</h2>
+        </div>
+        <p class="sec-desc">
+          Aunque la cuenta de Instagram aún no utiliza plantillas digitales, la marca posee una identidad
+          física coherente y memorable tallada, timbrada e impresa sobre madera y papel kraft.
+        </p>
+      </div>
+
+      <div class="brand-grid">
+        <article class="brand-asset-card">
+          <div class="brand-asset-thumb" onclick="openModalByPath('recursos/02_marca_y_logotipos/letrero_tallado_amaru_instrumentos_recorte_DBCQq5Xy_-D.png')">
+            <img src="recursos/02_marca_y_logotipos/letrero_tallado_amaru_instrumentos_recorte_DBCQq5Xy_-D.png" alt="Letrero tallado Amaru Instrumentos" />
+          </div>
+          <div class="brand-asset-body">
+            <span class="brand-asset-tag">Logotipo Principal · Tallado</span>
+            <h3>Letrero «Amaru Instrumentos»</h3>
+            <p>Lettering display orgánico calado en madera clara sobre placa silueteada oscura, con doble corchea sobre la «o» y clave de sol final.</p>
+          </div>
+        </article>
+
+        <article class="brand-asset-card">
+          <div class="brand-asset-thumb light-bg" onclick="openModalByPath('recursos/02_marca_y_logotipos/logotipo_impreso_bolsa_kraft_hecho_a_mano_C-yOXnuyEi_.png')">
+            <img src="recursos/02_marca_y_logotipos/logotipo_impreso_bolsa_kraft_hecho_a_mano_C-yOXnuyEi_.png" alt="Logotipo impreso en bolsa kraft" />
+          </div>
+          <div class="brand-asset-body">
+            <span class="brand-asset-tag">Logotipo Plano · Empaque Kraft</span>
+            <h3>Bolsa Kraft «Hecho a Mano»</h3>
+            <p>Silueta ilustrada de calabaza con nombre en dos líneas, clave de sol con arabescos musicales, lema cursivo y correo de contacto.</p>
+          </div>
+        </article>
+
+        <article class="brand-asset-card">
+          <div class="brand-asset-thumb light-bg" onclick="openModalByPath('recursos/02_marca_y_logotipos/sello_circular_amaru_hecho_en_chile_CmCDmzYLvmn.png')">
+            <img src="recursos/02_marca_y_logotipos/sello_circular_amaru_hecho_en_chile_CmCDmzYLvmn.png" alt="Sello circular Amaru Hecho en Chile" />
+          </div>
+          <div class="brand-asset-body">
+            <span class="brand-asset-tag">Isotipo · Timbre de Origen</span>
+            <h3>Sello «Amaru · HECHO EN CHILE»</h3>
+            <p>Timbre circular fino aplicado sobre las kalimbas con clave de sol, notas musicales y denominación de origen. Ideal para avatar y etiquetas.</p>
+          </div>
+        </article>
+
+        <article class="brand-asset-card">
+          <div class="brand-asset-thumb" onclick="openModalByPath('recursos/02_marca_y_logotipos/placa_pirograbada_kalimba_historia_CzkEDOZOiEz.png')">
+            <img src="recursos/02_marca_y_logotipos/placa_pirograbada_kalimba_historia_CzkEDOZOiEz.png" alt="Placa pirograbada Kalimba" />
+          </div>
+          <div class="brand-asset-body">
+            <span class="brand-asset-tag">Señalética Cultural · Pirograbado</span>
+            <h3>Placa «Kalimba, Piano de Pulgar»</h3>
+            <p>Caligrafía inclinada artesanal que explica el origen milenario del instrumento. Define el tono cultural y cercano del relato de marca.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="dna-split">
+        <div class="panel">
+          <h3 class="panel-title">Paleta Cromática Oficial (clic para copiar HEX)</h3>
+          <p class="panel-sub">Extraída directamente de la secuoya, el lingue, el alerce, el cuero de chivo, el bronce repujado y los bordes folclóricos.</p>
+          <div class="swatches" id="swatchGrid"></div>
+        </div>
+
+        <div class="panel">
+          <h3 class="panel-title">Sistema Tipográfico Digital Sugerido</h3>
+          <p class="panel-sub">Equivalentes digitales fieles al carácter calado del letrero y al sello circular «HECHO EN CHILE».</p>
+          <div class="type-specimens">
+            <div class="type-row">
+              <div class="type-meta"><span>Display / Títulos</span><span>Fraunces Soft · Alternativa: Merienda</span></div>
+              <div class="sample-display">Amaru Instrumentos</div>
+            </div>
+            <div class="type-row">
+              <div class="type-meta"><span>Sellos / Etiquetas</span><span>Barlow Condensed · Tracking abierto</span></div>
+              <div class="sample-label">HECHO EN CHILE · VILLARRICA · \$32.000 CLP</div>
+            </div>
+            <div class="type-row">
+              <div class="type-meta"><span>Cuerpo / Fichas técnicas</span><span>Plus Jakarta Sans · Lectura limpia</span></div>
+              <div class="sample-body">Panderos cuequeros en madera de secuoya con cuero de chivo, bordes de cuero de congrio y chapitas troqueladas a mano.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stitch-divider" aria-hidden="true"></div>
+
+    <!-- SECCIÓN 2: LÍNEAS DE INSTRUMENTOS -->
+    <section id="lineas">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">02 · Líneas de Producto Documentadas</span>
+          <h2>Instrumentos del Taller Amaru</h2>
+        </div>
+        <p class="sec-desc">
+          Resumen comercial y técnico de las familias de instrumentos identificadas en el archivo visual para estructurar fichas de venta y catálogos futuros.
+        </p>
+      </div>
+
+      <div class="product-lines">
+        <article class="pline-card">
+          <div>
+            <span class="pline-kicker">Línea 01 · Percusión Folclórica</span>
+            <h3>Panderos Cuequeros</h3>
+            <p>Bastidor hexagonal ultraliviano en <strong>secuoya</strong>, parche de <strong>cuero de chivo</strong>, remates en <strong>cuero de congrio</strong> o cinta teñida (rojo, morado, azul, amarillo, verde, negro), tachuelas florales de bronce y sonajas de hojalata troqueladas en taller.</p>
+          </div>
+          <div class="pline-foot">
+            <span>Ref. \$32.000 CLP</span>
+            <span>6 fotos + 2 Reels</span>
+          </div>
+        </article>
+
+        <article class="pline-card">
+          <div>
+            <span class="pline-kicker">Línea 02 · Idiófonos Melódicos</span>
+            <h3>Kalimbas Nativas</h3>
+            <p>Formatos <strong>caja rectangular</strong> y <strong>cuerpo orgánico redondo/pera</strong> en madera de <strong>lingue y alerce</strong>. De 7 a 17 teclas metálicas sobre puente de latón, costura perimetral decorativa, calado <strong>Árbol de la Vida</strong> y sello «Amaru · HECHO EN CHILE».</p>
+          </div>
+          <div class="pline-foot">
+            <span>Lingue &amp; Alerce</span>
+            <span>6 fotos + 2 Reels</span>
+          </div>
+        </article>
+
+        <article class="pline-card">
+          <div>
+            <span class="pline-kicker">Línea 03 · Percusión Melódica</span>
+            <h3>Tambores de Lengüetas</h3>
+            <p>Cajones melódicos rectangulares de madera con lengüetas acústicas onduladas caladas en la tapa y borde tipo costura. Acabados en <strong>madera natural</strong> y teñido artesanal en <strong>violeta/magenta degradado</strong>.</p>
+          </div>
+          <div class="pline-foot">
+            <span>Acabado natural / violeta</span>
+            <span>1 primer plano + exhibición</span>
+          </div>
+        </article>
+
+        <article class="pline-card">
+          <div>
+            <span class="pline-kicker">Línea 04 · Complementos &amp; Oficio</span>
+            <h3>Shekere, Cajón y Carpintería</h3>
+            <p>Calabazas <strong>shekere</strong> con malla de cuentas de colores, cajón de percusión con tallado curvo, flautas/pitos de madera y bancos rústicos de madera maciza exhibidos en Costanera Playa Villarrica.</p>
+          </div>
+          <div class="pline-foot">
+            <span>Taller &amp; Ferias</span>
+            <span>8 piezas de contexto</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="stitch-divider" aria-hidden="true"></div>
+
+    <!-- SECCIÓN 3: EXPLORADOR INTERACTIVO DE LOS 46 RECURSOS -->
+    <section id="catalogo">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">03 · Banco Maestro de Recursos (46 Archivos)</span>
+          <h2>Catálogo Completo de Imágenes y Videos</h2>
+        </div>
+        <p class="sec-desc">
+          Filtra por categoría, busca por madera, material o código de publicación, reproduce los Reels con audio o selecciona tus recursos favoritos para exportar tu lista curada.
+        </p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="controls-top">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="searchInput" placeholder="Buscar por instrumento, madera (lingue, alerce, secuoya, congrio), código IG o uso..." aria-label="Buscar recursos" />
+          </div>
+          <div class="toggle-group">
+            <button class="ctrl-btn star-btn" id="btnOnlyFeatured" type="button">★ Solo Destacados</button>
+            <button class="ctrl-btn active" data-kind="all" type="button">Todos</button>
+            <button class="ctrl-btn" data-kind="image" type="button">Imágenes</button>
+            <button class="ctrl-btn" data-kind="video" type="button">Videos MP4</button>
+            <button class="ctrl-btn active" id="viewGridBtn" type="button">Tarjetas</button>
+            <button class="ctrl-btn" id="viewTableBtn" type="button">Tabla técnica</button>
+          </div>
+        </div>
+        <div class="cat-pills" id="catPills"></div>
+      </div>
+
+      <div class="results-bar">
+        <div id="resultsSummary">Mostrando <strong>46</strong> de 46 recursos</div>
+        <div>Tip: Haz clic en cualquier foto para abrir el <strong>visor en pantalla completa</strong> (usa ← / → para navegar).</div>
+      </div>
+
+      <div id="catalogContainer"></div>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-shell">
+      <div class="modal-media" id="modalMedia">
+        <button class="modal-nav prev" id="modalPrev" type="button" aria-label="Recurso anterior">‹</button>
+        <div id="modalMediaContent"></div>
+        <button class="modal-nav next" id="modalNext" type="button" aria-label="Recurso siguiente">›</button>
+      </div>
+      <div class="modal-side">
+        <div class="modal-top">
+          <span class="brand-asset-tag" id="modalBadge">AM-01</span>
+          <button class="modal-close" id="modalClose" type="button" aria-label="Cerrar">✕</button>
+        </div>
+        <h3 id="modalTitle"></h3>
+        <p class="card-desc" id="modalDesc"></p>
+        <p class="usage-note" id="modalUsage"></p>
+        <div class="modal-kv" id="modalKv"></div>
+        <div class="chip-list" id="modalChips"></div>
+        <div>
+          <span class="spec-k">Ruta relativa del archivo</span>
+          <div class="modal-path" id="modalPath"></div>
+        </div>
+        <div class="card-actions" id="modalActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER DE PRESELECCIÓN -->
+  <aside class="drawer" id="selectionDrawer" aria-label="Recursos seleccionados para catálogo">
+    <div class="drawer-head">
+      <h3>Mi Selección para Catálogo</h3>
+      <button class="modal-close" id="closeDrawerBtn" type="button" aria-label="Cerrar panel">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+    <div class="drawer-foot">
+      <button class="act-btn primary" id="copySelectionBtn" type="button">Copiar lista</button>
+      <button class="act-btn" id="clearSelectionBtn" type="button">Limpiar</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <div class="wrap foot-grid">
+      <div>
+        <h2 class="foot-brand">Amaru Instrumentos · Archivo Maestro</h2>
+        <p class="foot-note">
+          Catálogo generado a partir del rescate íntegro de las 23 publicaciones de <strong>@amaru_instrumentos</strong>
+          (16 fotos originales + 7 Reels MP4 con audio + fotogramas clave HD + recortes de identidad de marca).
+          Todas las rutas apuntan de forma relativa a la carpeta <code>recursos/</code> del proyecto.
+        </p>
+      </div>
+      <button class="btn-print" type="button" onclick="window.print()">Imprimir / Exportar PDF</button>
+    </div>
+  </footer>
+
+  <script>
+    const ASSETS = [{"id": "AM-01", "path": "recursos/01_primeros_planos_productos/panderos_cuequeros/2022-05-25_panderos_cuequeros_apilados_madera_Cd9fBxvrFjT.jpg", "name": "2022-05-25_panderos_cuequeros_apilados_madera_Cd9fBxvrFjT.jpg", "folder": "01_primeros_planos_productos/panderos_cuequeros", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 380903, "size_human": "372 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Panderos Cuequeros Apilados — Variedad Cromática de Bordes", "categoria": "panderos", "fecha": "2022-05-25", "code": "Cd9fBxvrFjT", "destacado": true, "origen": "Publicación original de Instagram", "caption": "Panderos cuequeros", "ubicacion": "Villarrica, Chile", "metricas": "19 me gusta · 1 comentario", "materiales": ["Cuero de chivo", "Bordes rojo, azul, amarillo y negro", "Tachuelas bronce", "Madera veteada"], "descripcion": "Plano picado de cinco panderos hexagonales mostrando el abanico de terminaciones de color en sus bordes (azul cobalto, rojo carmesí, mostaza y negro) sobre una tabla rústica con costura decorativa.", "uso_catalogo": "Muestrario de variantes de color disponibles en fichas de e-commerce y catálogo impreso."}, {"id": "AM-02", "path": "recursos/01_primeros_planos_productos/panderos_cuequeros/2024-09-16_pandero_cuequero_cuero_chivo_congrio_HD_C__XwmEyPXK.jpg", "name": "2024-09-16_pandero_cuequero_cuero_chivo_congrio_HD_C__XwmEyPXK.jpg", "folder": "01_primeros_planos_productos/panderos_cuequeros", "kind": "image", "ext": "JPG", "width": 2040, "height": 1530, "resolucion": "2040 × 1530 px", "ratio": "4:3 (Horizontal)", "size_bytes": 458360, "size_human": "448 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Pandero Cuequero — Cuero de Chivo y Borde de Congrio (Hero HD)", "categoria": "panderos", "fecha": "2024-09-16", "code": "C__XwmEyPXK", "destacado": true, "origen": "Portada original 3.1 MP de Reel", "caption": "Pandero cuero de chivo con bordes de cuero de congrio.", "ubicacion": "Villarrica, Chile", "metricas": "17 me gusta · 630 vistas", "materiales": ["Cuero de chivo", "Cuero de congrio morado/rojo", "Tachuelas florales de bronce", "Sonajas de hojalata", "Madera secuoya"], "descripcion": "Fotografía estrella en ultra nitidez (2040×1530) que exhibe en primer plano macro la textura porosa del cuero de chivo, el relieve único del cuero de congrio teñido en morado y rojo, tachuelas de bronce repujadas en forma de flor y sonajas dobles de hojalata.", "uso_catalogo": "Imagen principal de portada de catálogo, ficha técnica de Pandero Cuequero y banner web horizontal."}, {"id": "AM-03", "path": "recursos/01_primeros_planos_productos/panderos_cuequeros/2024-10-12_panderos_cuequeros_con_letrero_amaru_DBCQq5Xy_-D.jpg", "name": "2024-10-12_panderos_cuequeros_con_letrero_amaru_DBCQq5Xy_-D.jpg", "folder": "01_primeros_planos_productos/panderos_cuequeros", "kind": "image", "ext": "JPG", "width": 1080, "height": 1350, "resolucion": "1080 × 1350 px", "ratio": "4:5 (Vertical IG)", "size_bytes": 694184, "size_human": "678 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Panderos Cuequeros bajo Letrero Tallado Amaru Instrumentos", "categoria": "panderos", "fecha": "2024-10-12", "code": "DBCQq5Xy_-D", "destacado": true, "origen": "Publicación original de Instagram", "caption": "(Sin texto — en comentarios: madera de secuoya, valor $32.000 CLP, venta en Mercado Libre)", "ubicacion": "Villarrica, IX Región de La Araucanía", "metricas": "49 me gusta · 11 comentarios", "materiales": ["Secuoya", "Cuero de chivo", "Bordes rojo/morado/café", "Tachuelas bronce", "Base madera rústica"], "descripcion": "Composición vertical (4:5) de colección de panderos cuequeros apilados sobre rodaja de madera con corteza, coronados por el letrero tallado oficial «Amaru Instrumentos» bajo luz natural.", "uso_catalogo": "Portada vertical de catálogo PDF/Instagram, presentación de línea Panderos y cabecera de tienda."}, {"id": "AM-04", "path": "recursos/01_primeros_planos_productos/panderos_cuequeros/2024-08-17_panderos_cuequeros_mesa_HD_frame_C-yOXnuyEi_.jpg", "name": "2024-08-17_panderos_cuequeros_mesa_HD_frame_C-yOXnuyEi_.jpg", "folder": "01_primeros_planos_productos/panderos_cuequeros", "kind": "image", "ext": "JPG", "width": 1080, "height": 1920, "resolucion": "1080 × 1920 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 157611, "size_human": "154 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Panderos Cuequeros en Exhibición de Feria (Full HD)", "categoria": "panderos", "fecha": "2024-08-17", "code": "C-yOXnuyEi_", "destacado": false, "origen": "Fotograma Full HD (1080×1920) de Reel", "caption": "Este finde en Costanera villarrica", "ubicacion": "Costanera Villarrica", "metricas": "62 me gusta · 1.111 vistas", "materiales": ["Cuero de chivo", "Bordes verde, amarillo y celeste", "Bolsa kraft Amaru"], "descripcion": "Toma cenital nítida en Full HD donde se aprecia un pandero en primer plano, panderos apilados en colores verde/amarillo/azul a la derecha y la bolsa kraft oficial de la marca.", "uso_catalogo": "Piezas verticales de catálogo (9:16), Stories y combinación producto + empaque."}, {"id": "AM-05", "path": "recursos/01_primeros_planos_productos/panderos_cuequeros/2026-09-04_pandero_cuequero_primer_plano_frame_Dc3usc2RHbB.jpg", "name": "2026-09-04_pandero_cuequero_primer_plano_frame_Dc3usc2RHbB.jpg", "folder": "01_primeros_planos_productos/panderos_cuequeros", "kind": "image", "ext": "JPG", "width": 720, "height": 1280, "resolucion": "720 × 1280 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 60047, "size_human": "59 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Pandero Cuequero en Primer Plano con Borde Amarillo y Rojo", "categoria": "panderos", "fecha": "2026-09-04", "code": "Dc3usc2RHbB", "destacado": false, "origen": "Fotograma clave extraído de Reel (1.0s)", "caption": "(Audio original de exhibición)", "ubicacion": "Villarrica, Chile", "metricas": "34 me gusta · 534 vistas", "materiales": ["Cuero de chivo", "Borde amarillo y rojo", "Sonajas triples de hojalata", "Flautas de madera en detalle"], "descripcion": "Encuadre vertical cercano de un pandero hexagonal sobre soporte de madera rústica con detalle de sus tres hileras de chapitas de hojalata y el letrero tallado detrás.", "uso_catalogo": "Historias de Instagram, tarjetas verticales de producto y detalle de sonajas."}, {"id": "AM-06", "path": "recursos/01_primeros_planos_productos/panderos_cuequeros/2026-09-04_panderos_cuequeros_exhibicion_frame_Dc3usc2RHbB.jpg", "name": "2026-09-04_panderos_cuequeros_exhibicion_frame_Dc3usc2RHbB.jpg", "folder": "01_primeros_planos_productos/panderos_cuequeros", "kind": "image", "ext": "JPG", "width": 720, "height": 1280, "resolucion": "720 × 1280 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 56009, "size_human": "55 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Exhibición de Panderos Cuequeros en Mesa de Madera", "categoria": "panderos", "fecha": "2026-09-04", "code": "Dc3usc2RHbB", "destacado": false, "origen": "Fotograma clave extraído de Reel (5.0s)", "caption": "(Audio original de exhibición)", "ubicacion": "Villarrica, Chile", "metricas": "34 me gusta · 534 vistas", "materiales": ["Panderos hexagonales", "Borde amarillo y verde", "Manta tradicional"], "descripcion": "Vista en ángulo picado de varios panderos dispuestos en niveles sobre mesas de madera maciza, mostrando stock artesanal y variedad de colores.", "uso_catalogo": "Imagen de apoyo para sección de disponibilidad, pedidos al por mayor o conjuntos folclóricos."}, {"id": "AM-07", "path": "recursos/01_primeros_planos_productos/kalimbas/2022-07-01_kalimba_cuadrada_arbol_vida_sello_CffFIXxr1T9.jpg", "name": "2022-07-01_kalimba_cuadrada_arbol_vida_sello_CffFIXxr1T9.jpg", "folder": "01_primeros_planos_productos/kalimbas", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 339010, "size_human": "331 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Kalimba Cuadrada — Calado Árbol de la Vida y Sello de Autor", "categoria": "kalimbas", "fecha": "2022-07-01", "code": "CffFIXxr1T9", "destacado": true, "origen": "Publicación original de Instagram", "caption": "(Sin texto)", "ubicacion": "Villarrica, Chile", "metricas": "28 me gusta · 1 comentario", "materiales": ["Madera clara nativa", "13 teclas metálicas", "Puente de bronce", "Boca calada Árbol de la Vida", "Sello Amaru"], "descripcion": "Primer plano cuadrado de alta limpieza visual sobre fondo negro mate. Muestra la caja acústica rectangular con costura perimetral, el calado fino del Árbol de la Vida y el timbre circular de origen.", "uso_catalogo": "Ficha individual modelo Kalimba Caja Cuadrada y galería de acabados artísticos."}, {"id": "AM-08", "path": "recursos/01_primeros_planos_productos/kalimbas/2022-12-11_kalimbas_lingue_alerce_primer_plano_CmCDmzYLvmn.jpg", "name": "2022-12-11_kalimbas_lingue_alerce_primer_plano_CmCDmzYLvmn.jpg", "folder": "01_primeros_planos_productos/kalimbas", "kind": "image", "ext": "JPG", "width": 1080, "height": 1350, "resolucion": "1080 × 1350 px", "ratio": "4:5 (Vertical IG)", "size_bytes": 652673, "size_human": "637 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Kalimbas Artesanales en Madera de Lingue y Alerce (Hero)", "categoria": "kalimbas", "fecha": "2022-12-11", "code": "CmCDmzYLvmn", "destacado": true, "origen": "Publicación original de Instagram", "caption": "Madera Lingue y alerce.", "ubicacion": "Villarrica, Chile", "metricas": "56 me gusta · 2 comentarios", "materiales": ["Madera nativa lingue", "Madera nativa alerce", "Puente de latón con pernos allen", "Teclas metálicas", "Costura perimetral pirograbada"], "descripcion": "Fotografía de catálogo excepcional (1080×1350) de tres kalimbas orgánicas (redonda y forma de pera) sobre tela oscura. Se distingue nítidamente la veta de lingue y alerce, la costura decorativa y el sello circular «Amaru · HECHO EN CHILE».", "uso_catalogo": "Foto principal de la sección Kalimbas, ficha de materiales nativos y piezas publicitarias de alto contraste."}, {"id": "AM-09", "path": "recursos/01_primeros_planos_productos/kalimbas/2023-11-12_coleccion_kalimbas_y_placa_pirograbada_CzkEDOZOiEz.jpg", "name": "2023-11-12_coleccion_kalimbas_y_placa_pirograbada_CzkEDOZOiEz.jpg", "folder": "01_primeros_planos_productos/kalimbas", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 599569, "size_human": "586 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Colección de Kalimbas, Caja Melódica y Placa Educativa", "categoria": "kalimbas", "fecha": "2023-11-12", "code": "CzkEDOZOiEz", "destacado": true, "origen": "Publicación original de Instagram", "caption": "(Sin texto)", "ubicacion": "Villarrica, Araucanía, Chile", "metricas": "62 me gusta · 2 comentarios", "materiales": ["Maderas nativas combinadas", "Etiquetas colgantes de marca", "Placa pirograbada «Kalimba — Piano de Pulgar»"], "descripcion": "Exhibición completa de más de diez modelos distintos de kalimbas (7 a 15 teclas, formas redondas, pera y mini), acompañadas de un tambor de lengüetas natural y la placa de madera pirograbada explicando la historia del instrumento.", "uso_catalogo": "Apertura de colección de Kalimbas, comparativa de tamaños/formatos y sección educativa del catálogo."}, {"id": "AM-10", "path": "recursos/01_primeros_planos_productos/kalimbas/2024-08-17_kalimba_redonda_arbol_vida_sello_HD_frame01_C-yOXnuyEi_.jpg", "name": "2024-08-17_kalimba_redonda_arbol_vida_sello_HD_frame01_C-yOXnuyEi_.jpg", "folder": "01_primeros_planos_productos/kalimbas", "kind": "image", "ext": "JPG", "width": 1080, "height": 1920, "resolucion": "1080 × 1920 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 237478, "size_human": "232 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Kalimba Redonda Árbol de la Vida con Luz Natural (Full HD)", "categoria": "kalimbas", "fecha": "2024-08-17", "code": "C-yOXnuyEi_", "destacado": true, "origen": "Fotograma Full HD (1080×1920) de Reel", "caption": "Este finde en Costanera villarrica", "ubicacion": "Costanera Villarrica", "metricas": "62 me gusta · 1.111 vistas", "materiales": ["Madera rojiza/alerce", "15 teclas metálicas", "Puente de latón", "Calado Árbol de la Vida", "Base tronco rústico"], "descripcion": "Primer plano vertical en 1080p con sombras dramáticas de las teclas sobre la tapa de madera, mostrando con nitidez el calado orgánico de ramas y raíces, el sello circular y el letrero tallado al fondo.", "uso_catalogo": "Portada vertical de catálogo de Kalimbas, Reels/Stories y ficha modelo Árbol de la Vida Redonda."}, {"id": "AM-11", "path": "recursos/01_primeros_planos_productos/kalimbas/2024-08-17_kalimba_pandero_bolsa_marca_HD_frame03_C-yOXnuyEi_.jpg", "name": "2024-08-17_kalimba_pandero_bolsa_marca_HD_frame03_C-yOXnuyEi_.jpg", "folder": "01_primeros_planos_productos/kalimbas", "kind": "image", "ext": "JPG", "width": 1080, "height": 1920, "resolucion": "1080 × 1920 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 145981, "size_human": "143 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Kalimba, Pandero y Empaque Oficial en Bolsa Kraft (Full HD)", "categoria": "kalimbas", "fecha": "2024-08-17", "code": "C-yOXnuyEi_", "destacado": false, "origen": "Fotograma Full HD (1080×1920) de Reel", "caption": "Este finde en Costanera villarrica", "ubicacion": "Costanera Villarrica", "metricas": "62 me gusta · 1.111 vistas", "materiales": ["Kalimba redonda sobre raíz tallada", "Pandero cuequero", "Baquetas de madera", "Bolsa kraft impresa"], "descripcion": "Composición vertical que reúne los dos instrumentos insignia de la marca junto a la bolsa kraft impresa oficial «Amaru instrumentos · Hecho a Mano».", "uso_catalogo": "Sección «Presentación y empaque para regalo» o cierre comercial del catálogo."}, {"id": "AM-12", "path": "recursos/01_primeros_planos_productos/kalimbas/2024-08-17_kalimbas_y_shekere_mesa_HD_frame02_C-yOXnuyEi_.jpg", "name": "2024-08-17_kalimbas_y_shekere_mesa_HD_frame02_C-yOXnuyEi_.jpg", "folder": "01_primeros_planos_productos/kalimbas", "kind": "image", "ext": "JPG", "width": 1080, "height": 1920, "resolucion": "1080 × 1920 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 274474, "size_human": "268 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Conjunto de Kalimbas, Tambor de Lengüetas y Shekere", "categoria": "kalimbas", "fecha": "2024-08-17", "code": "C-yOXnuyEi_", "destacado": false, "origen": "Fotograma Full HD (1080×1920) de Reel", "caption": "Este finde en Costanera villarrica", "ubicacion": "Costanera Villarrica", "metricas": "62 me gusta · 1.111 vistas", "materiales": ["Kalimbas cuadradas y redondas", "Tambor de lengüetas madera natural", "Calabaza shekere con cuentas"], "descripcion": "Fotograma Full HD que evidencia la amplitud del catálogo artesanal de Amaru: kalimbas de distintos formatos junto a un tambor de lengüetas natural y un shekere tejido con cuentas de colores.", "uso_catalogo": "Página de «Otros instrumentos y variedad del taller» dentro del catálogo general."}, {"id": "AM-13", "path": "recursos/01_primeros_planos_productos/otros_instrumentos/2022-07-01_tambor_lenguetas_madera_violeta_CffFn7pLOTp.jpg", "name": "2022-07-01_tambor_lenguetas_madera_violeta_CffFn7pLOTp.jpg", "folder": "01_primeros_planos_productos/otros_instrumentos", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 449584, "size_human": "439 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Tambor de Lengüetas de Madera (Tongue Drum) Acabado Violeta", "categoria": "otros_instrumentos", "fecha": "2022-07-01", "code": "CffFn7pLOTp", "destacado": true, "origen": "Publicación original de Instagram", "caption": "(Sin texto)", "ubicacion": "Villarrica, Chile", "metricas": "24 me gusta · 1 comentario", "materiales": ["Madera nativa clara", "Tinte degradado violeta/magenta", "Lengüetas acústicas caladas", "Borde con costura decorativa"], "descripcion": "Primer plano en ángulo de tres cuartos de un tambor de lengüetas (cajón melódico) de madera con cuatro lengüetas onduladas caladas con precisión, costura pirograbada perimetral y acabado teñido violeta degradado.", "uso_catalogo": "Ficha principal de categoría Percusión Melódica / Tambores de Lengüetas."}, {"id": "AM-14", "path": "recursos/02_marca_y_logotipos/sello_circular_amaru_hecho_en_chile_CmCDmzYLvmn.png", "name": "sello_circular_amaru_hecho_en_chile_CmCDmzYLvmn.png", "folder": "02_marca_y_logotipos", "kind": "image", "ext": "PNG", "width": 220, "height": 220, "resolucion": "220 × 220 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 93742, "size_human": "92 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Sello Circular de Autor «Amaru · HECHO EN CHILE» (Zoom 1)", "categoria": "marca", "fecha": "2022-12-11", "code": "CmCDmzYLvmn", "destacado": true, "origen": "Acercamiento curado de kalimba (PNG)", "caption": "Isotipo / Timbre de denominación de origen", "ubicacion": "Villarrica, Chile", "metricas": "Resolución 220×220 px", "materiales": ["Timbre circular fino", "Texto superior «Amaru»", "Clave de sol y corcheas", "Texto inferior «HECHO EN CHILE»"], "descripcion": "Detalle ampliado del sello circular que firma las piezas del taller. Muestra con claridad la distribución radial del nombre, los íconos musicales centrales y la leyenda de origen chileno.", "uso_catalogo": "Referencia para crear avatar circular de Instagram, favicon web, sello de garantía y marca de agua."}, {"id": "AM-15", "path": "recursos/02_marca_y_logotipos/logotipo_impreso_bolsa_kraft_hecho_a_mano_C-yOXnuyEi_.png", "name": "logotipo_impreso_bolsa_kraft_hecho_a_mano_C-yOXnuyEi_.png", "folder": "02_marca_y_logotipos", "kind": "image", "ext": "PNG", "width": 680, "height": 360, "resolucion": "680 × 360 px", "ratio": "17:9 (Horizontal)", "size_bytes": 126012, "size_human": "123 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Logotipo Impreso Oficial en Bolsa Kraft — «Hecho a Mano»", "categoria": "marca", "fecha": "2024-08-17", "code": "C-yOXnuyEi_", "destacado": true, "origen": "Recorte curado de Reel 1080p (PNG)", "caption": "Logotipo oficial en empaque kraft", "ubicacion": "Costanera Villarrica", "metricas": "Resolución 680×360 px", "materiales": ["Impresión monocroma sobre kraft", "Silueta de calabaza", "Clave de sol con arabescos", "Lema «Hecho a Mano»"], "descripcion": "Único registro del logotipo plano ilustrado oficial de Amaru Instrumentos: silueta de calabaza con nombre en dos líneas, clave de sol con volutas musicales, lema caligráfico y correo electrónico.", "uso_catalogo": "Base directa para redibujo vectorial profesional, papelería, etiquetas colgantes y empaques."}, {"id": "AM-16", "path": "recursos/02_marca_y_logotipos/letrero_tallado_amaru_instrumentos_recorte_DBCQq5Xy_-D.png", "name": "letrero_tallado_amaru_instrumentos_recorte_DBCQq5Xy_-D.png", "folder": "02_marca_y_logotipos", "kind": "image", "ext": "PNG", "width": 1080, "height": 480, "resolucion": "1080 × 480 px", "ratio": "9:4 (Horizontal)", "size_bytes": 760092, "size_human": "742 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Letrero Tallado en Madera «Amaru Instrumentos» (Recorte Limpio)", "categoria": "marca", "fecha": "2024-10-12", "code": "DBCQq5Xy_-D", "destacado": true, "origen": "Recorte curado de foto original (PNG)", "caption": "Activo principal de identidad física", "ubicacion": "Villarrica, Chile", "metricas": "Resolución 1080×480 px", "materiales": ["Madera clara calada en relieve", "Base madera teñida nogal", "Doble corchea y clave de sol"], "descripcion": "Recorte frontal nítido del letrero principal tallado a mano. Permite analizar cada curva del lettering display orgánico, las notas integradas sobre la «o» y la clave de sol final.", "uso_catalogo": "Cabecera oficial del catálogo, referencia maestra para vectorización SVG del logotipo principal."}, {"id": "AM-17", "path": "recursos/02_marca_y_logotipos/placa_pirograbada_kalimba_historia_CzkEDOZOiEz.png", "name": "placa_pirograbada_kalimba_historia_CzkEDOZOiEz.png", "folder": "02_marca_y_logotipos", "kind": "image", "ext": "PNG", "width": 420, "height": 420, "resolucion": "420 × 420 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 305468, "size_human": "298 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Placa Pirograbada Educativa — «Kalimba, Piano de Pulgar»", "categoria": "marca", "fecha": "2023-11-12", "code": "CzkEDOZOiEz", "destacado": false, "origen": "Recorte curado de foto original (PNG)", "caption": "Texto: Instrumento musical idiófono; Base del Piano. Data en más de 2000 años...", "ubicacion": "Villarrica, Araucanía", "metricas": "Resolución 420×420 px", "materiales": ["Madera silueteada", "Caligrafía pirograbada inclinada", "Ornamentos laterales pintados"], "descripcion": "Señalética artesanal hecha a mano que educa al visitante sobre el origen milenario de la kalimba. Aporta tono cultural y didáctico a la identidad de la marca.", "uso_catalogo": "Inspiración para tarjetas informativas que acompañen cada envío y bloques editoriales del catálogo."}, {"id": "AM-18", "path": "recursos/02_marca_y_logotipos/sello_circular_amaru_hecho_en_chile_kalimba_C-yOXnuyEi_.png", "name": "sello_circular_amaru_hecho_en_chile_kalimba_C-yOXnuyEi_.png", "folder": "02_marca_y_logotipos", "kind": "image", "ext": "PNG", "width": 200, "height": 200, "resolucion": "200 × 200 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 49464, "size_human": "48 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Sello Circular Pirograbado sobre Madera Oscura (Zoom 2)", "categoria": "marca", "fecha": "2024-08-17", "code": "C-yOXnuyEi_", "destacado": false, "origen": "Acercamiento curado de Reel 1080p (PNG)", "caption": "Aplicación del timbre en madera rojiza", "ubicacion": "Costanera Villarrica", "metricas": "Resolución 200×200 px", "materiales": ["Pirograbado / tinta oscura sobre madera cálida"], "descripcion": "Segunda muestra del timbre circular aplicado en madera de tono rojizo, útil para validar proporciones y grosor de trazo al vectorizar el isotipo.", "uso_catalogo": "Referencia secundaria de aplicación física del sello sobre maderas oscuras."}, {"id": "AM-19", "path": "recursos/02_marca_y_logotipos/letrero_tallado_amaru_instrumentos_completo_DBCQq5Xy_-D.jpg", "name": "letrero_tallado_amaru_instrumentos_completo_DBCQq5Xy_-D.jpg", "folder": "02_marca_y_logotipos", "kind": "image", "ext": "JPG", "width": 1080, "height": 1350, "resolucion": "1080 × 1350 px", "ratio": "4:5 (Vertical IG)", "size_bytes": 694184, "size_human": "678 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Letrero Tallado en Contexto con Panderos (Referencia Completa)", "categoria": "marca", "fecha": "2024-10-12", "code": "DBCQq5Xy_-D", "destacado": false, "origen": "Copia de referencia de marca de foto original", "caption": "Contexto de marca + producto en feria", "ubicacion": "Villarrica, IX Región", "metricas": "Resolución 1080×1350 px", "materiales": ["Letrero de madera tallada", "Panderos cuequeros"], "descripcion": "Versión completa sin recortar del letrero en su entorno natural de exhibición junto a los panderos.", "uso_catalogo": "Manual de marca (aplicación en punto de venta) y presentaciones institucionales."}, {"id": "AM-20", "path": "recursos/02_marca_y_logotipos/foto_perfil_instagram_amaru_instrumentos.jpg", "name": "foto_perfil_instagram_amaru_instrumentos.jpg", "folder": "02_marca_y_logotipos", "kind": "image", "ext": "JPG", "width": 150, "height": 150, "resolucion": "150 × 150 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 5254, "size_human": "5 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Foto de Perfil Actual de Instagram (Lago Villarrica)", "categoria": "marca", "fecha": "2026-12-07", "code": "perfil", "destacado": false, "origen": "Avatar actual de @amaru_instrumentos", "caption": "Paisaje lacustre del sur de Chile", "ubicacion": "Villarrica, Chile", "metricas": "150×150 px", "materiales": ["Fotografía de paisaje"], "descripcion": "Avatar actual de la cuenta en Instagram. Aunque evoca el territorio de Villarrica, se recomienda reemplazarlo por una versión vectorizada del letrero o del sello circular para elevar la recordación de marca.", "uso_catalogo": "Registro histórico / comparativa «antes y después» en propuesta de rebranding."}, {"id": "AM-21", "path": "recursos/03_taller_y_proceso_artesanal/2023-10-29_proceso_calado_arbol_vida_marqueteria_frame_Cy9kFh5Odrz.jpg", "name": "2023-10-29_proceso_calado_arbol_vida_marqueteria_frame_Cy9kFh5Odrz.jpg", "folder": "03_taller_y_proceso_artesanal", "kind": "image", "ext": "JPG", "width": 480, "height": 641, "resolucion": "480 × 641 px", "ratio": "3:4 (Vertical)", "size_bytes": 95938, "size_human": "94 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Orlando Ortiz Calando el Árbol de la Vida con Sierra Manual", "categoria": "taller", "fecha": "2023-10-29", "code": "Cy9kFh5Odrz", "destacado": true, "origen": "Fotograma limpio (sin barras negras) de Reel", "caption": "(El Reel con mayor alcance del perfil: 2.277 reproducciones)", "ubicacion": "Taller Amaru", "metricas": "38 me gusta · 2.277 vistas", "materiales": ["Sierra de marquetería manual", "Tapa redonda de kalimba", "Luthier Orlando Ortiz"], "descripcion": "Retrato en acción del maestro luthier Orlando Ortiz calando a mano las finas ramas del Árbol de la Vida sobre una tapa circular de madera. Aporta rostro humano y credibilidad total a la marca.", "uso_catalogo": "Sección «Sobre el Artesano / Quiénes Somos» del catálogo y sitio web."}, {"id": "AM-22", "path": "recursos/03_taller_y_proceso_artesanal/2024-09-16_proceso_corte_cuero_congrio_bordes_C__YC-Aysls.jpg", "name": "2024-09-16_proceso_corte_cuero_congrio_bordes_C__YC-Aysls.jpg", "folder": "03_taller_y_proceso_artesanal", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 451289, "size_human": "441 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Corte Manual de Cuero de Congrio para Bordes de Pandero", "categoria": "taller", "fecha": "2024-09-16", "code": "C__YC-Aysls", "destacado": true, "origen": "Publicación original de Instagram", "caption": "Cuero de congrio para bordes de  panderos .", "ubicacion": "Taller Amaru", "metricas": "12 me gusta", "materiales": ["Cuero de congrio curtido", "Tijera de oficio", "Trabajo manual"], "descripcion": "Primer plano de las manos del artesano cortando tiras de cuero de congrio —un material tradicional y diferenciador de la artesanía chilena— que luego enmarcará los panderos cuequeros.", "uso_catalogo": "Ficha técnica de materiales nobles y sección «Detalle del Oficio»."}, {"id": "AM-23", "path": "recursos/03_taller_y_proceso_artesanal/2025-10-24_proceso_troquelado_sonajas_prensa_frame_DQM_eeFkW4Q.jpg", "name": "2025-10-24_proceso_troquelado_sonajas_prensa_frame_DQM_eeFkW4Q.jpg", "folder": "03_taller_y_proceso_artesanal", "kind": "image", "ext": "JPG", "width": 1080, "height": 1440, "resolucion": "1080 × 1440 px", "ratio": "3:4 (Vertical)", "size_bytes": 518079, "size_human": "506 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Troquelado Manual de Sonajas en Prensa Mecánica Antigua", "categoria": "taller", "fecha": "2025-10-24", "code": "DQM_eeFkW4Q", "destacado": true, "origen": "Fotograma HD limpio (sin barras negras) de Reel", "caption": "(Reel exclusivo de taller)", "ubicacion": "Villarrica, Chile", "metricas": "12 me gusta · 667 vistas", "materiales": ["Prensa mecánica verde antigua", "Lámina de hojalata", "Prensas C"], "descripcion": "Imagen de alto impacto documental (1080×1440) mostrando el troquelado manual de las chapitas circulares de hojalata desde una tira metálica en una prensa tradicional al aire libre.", "uso_catalogo": "Fotografía destacada para contar que incluso las sonajas son fabricadas en el taller."}, {"id": "AM-24", "path": "recursos/03_taller_y_proceso_artesanal/2026-08-06_taller_banco_kalimbas_cajon_en_proceso_DbtU4WrRRr6.jpg", "name": "2026-08-06_taller_banco_kalimbas_cajon_en_proceso_DbtU4WrRRr6.jpg", "folder": "03_taller_y_proceso_artesanal", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 433477, "size_human": "423 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Mesa de Taller con Lote de Kalimbas y Cajón en Proceso", "categoria": "taller", "fecha": "2026-08-06", "code": "DbtU4WrRRr6", "destacado": true, "origen": "Publicación original de Instagram", "caption": "(Sin texto)", "ubicacion": "Taller Amaru, Villarrica", "metricas": "31 me gusta · 2 comentarios", "materiales": ["Aserrín y madera cruda", "Más de 10 cuerpos de kalimba", "Cajón de percusión tallado", "Herramientas de lutería"], "descripcion": "Escena genuina del banco de trabajo cubierto de viruta con una serie de kalimbas orgánicas ya selladas y cosidas en etapa previa al montaje de teclas, junto a un cajón de madera tallado.", "uso_catalogo": "Sección «Nuestro Taller / Hecho a Mano en Villarrica» y storytelling de autenticidad."}, {"id": "AM-25", "path": "recursos/03_taller_y_proceso_artesanal/2022-07-02_taller_taladro_panderos_sonajas_hojalata_CfhiVuIuPLU.jpg", "name": "2022-07-02_taller_taladro_panderos_sonajas_hojalata_CfhiVuIuPLU.jpg", "folder": "03_taller_y_proceso_artesanal", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 390543, "size_human": "381 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Taller: Taladro de Pedestal, Panderos y Pilas de Sonajas", "categoria": "taller", "fecha": "2022-07-02", "code": "CfhiVuIuPLU", "destacado": false, "origen": "Publicación original de Instagram", "caption": "taller, Panderos cuequeros..", "ubicacion": "Taller Amaru", "metricas": "17 me gusta", "materiales": ["Chapitas de hojalata plateadas y doradas", "Bastidores en armado", "Taladro de columna"], "descripcion": "Vista del mesón de ensamblaje con montones de sonajas recién troqueladas en tonos plata y latón junto a panderos semiterminados.", "uso_catalogo": "Galería de taller y evidencia de producción artesanal propia de cada componente."}, {"id": "AM-26", "path": "recursos/03_taller_y_proceso_artesanal/2024-07-31_proceso_bastidores_hexagonales_ranurados_C-Ehqi0OxWR.jpg", "name": "2024-07-31_proceso_bastidores_hexagonales_ranurados_C-Ehqi0OxWR.jpg", "folder": "03_taller_y_proceso_artesanal", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 478470, "size_human": "467 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Bastidores Hexagonales de Madera ya Ranurados", "categoria": "taller", "fecha": "2024-07-31", "code": "C-Ehqi0OxWR", "destacado": false, "origen": "Publicación original de Instagram", "caption": "(Sin texto)", "ubicacion": "Huincacara, Chile", "metricas": "11 me gusta", "materiales": ["Madera de secuoya ensamblada", "Ranuras dobles para chapitas"], "descripcion": "Plano detalle de varios marcos hexagonales ensamblados con uniones precisas y ranuras dobles fresadas para alojar las sonajas metálicas.", "uso_catalogo": "Explicación constructiva de liviandad y resonancia estructural del pandero."}, {"id": "AM-27", "path": "recursos/03_taller_y_proceso_artesanal/2024-07-31_proceso_lijado_bastidor_hexagonal_pandero_C-EiFIyOH-M.jpg", "name": "2024-07-31_proceso_lijado_bastidor_hexagonal_pandero_C-EiFIyOH-M.jpg", "folder": "03_taller_y_proceso_artesanal", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 362784, "size_human": "354 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Lijado de Bastidor Hexagonal de Pandero en Lijadora de Disco", "categoria": "taller", "fecha": "2024-07-31", "code": "C-EiFIyOH-M", "destacado": false, "origen": "Publicación original de Instagram", "caption": "(Sin texto)", "ubicacion": "Huincacara, Chile", "metricas": "13 me gusta", "materiales": ["Bastidor hexagonal de secuoya", "Lijadora de disco", "Ranuras para sonajas"], "descripcion": "Proceso de terminación y redondeo del marco hexagonal de madera de pandero sobre lijadora de disco en el taller de Huincacara.", "uso_catalogo": "Secuencia visual «Paso a paso: Cómo nace un pandero Amaru»."}, {"id": "AM-28", "path": "recursos/04_ferias_y_exhibicion/2024-10-17_puesto_feria_costanera_playa_villarrica_DBO0ShrOYTF.jpg", "name": "2024-10-17_puesto_feria_costanera_playa_villarrica_DBO0ShrOYTF.jpg", "folder": "04_ferias_y_exhibicion", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 687722, "size_human": "672 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Puesto Artesanal en Costanera Playa Villarrica frente al Lago", "categoria": "ferias", "fecha": "2024-10-17", "code": "DBO0ShrOYTF", "destacado": true, "origen": "Publicación original de Instagram", "caption": "(Sin texto — comentarios consultan contacto y envíos a Santiago)", "ubicacion": "Costanera Playa Villarrica", "metricas": "51 me gusta · 9 comentarios", "materiales": ["Mantel negro", "Letrero tallado Amaru", "Kalimbas, panderos, cajón, shekere y bancos de madera"], "descripcion": "Plano general icónico del puesto completo de Amaru Instrumentos a orillas del Lago Villarrica, combinando toda la línea de instrumentos y pisos rústicos de madera con el paisaje austral de fondo.", "uso_catalogo": "Sección «Dónde Encontrarnos / Origen Villarrica» y contratapa territorial del catálogo."}, {"id": "AM-29", "path": "recursos/05_videos_y_reels/2023-10-29_reel_taller_calado_kalimba_sierra_Cy9kFh5Odrz.mp4", "name": "2023-10-29_reel_taller_calado_kalimba_sierra_Cy9kFh5Odrz.mp4", "folder": "05_videos_y_reels", "kind": "video", "ext": "MP4", "width": 480, "height": 854, "resolucion": "480 × 854 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 109759, "size_human": "107 KB", "duration_s": 1.1, "vcodec": "h264", "has_audio": false, "titulo": "Reel — Calado Manual del Árbol de la Vida con Sierra", "categoria": "videos", "fecha": "2023-10-29", "code": "Cy9kFh5Odrz", "destacado": true, "origen": "Reel original MP4 (sin pista de audio)", "poster": "recursos/05_videos_y_reels/portadas/portada_2023-10-29_reel_taller_calado_kalimba_sierra_Cy9kFh5Odrz.jpg", "caption": "(Sin texto)", "ubicacion": "Taller Amaru", "metricas": "38 me gusta · 1 comentario · 2.277 vistas (Top alcance)", "audio": "Sin audio", "materiales": ["Sierra manual de marquetería", "Madera nativa", "Orlando Ortiz"], "descripcion": "Bucle corto (1.1s) con el mayor alcance orgánico de la cuenta (2.277 vistas): Orlando Ortiz calando artesanalmente la boca de resonancia Árbol de la Vida.", "uso_catalogo": "GIF/loop de fondo para cabecera web o recurso de storytelling del oficio."}, {"id": "AM-30", "path": "recursos/05_videos_y_reels/2024-08-17_reel_kalimba_arbol_vida_costanera_villarrica_C-yOXnuyEi_.mp4", "name": "2024-08-17_reel_kalimba_arbol_vida_costanera_villarrica_C-yOXnuyEi_.mp4", "folder": "05_videos_y_reels", "kind": "video", "ext": "MP4", "width": 1080, "height": 1920, "resolucion": "1080 × 1920 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 11285829, "size_human": "10.76 MB", "duration_s": 15.7, "vcodec": "vp9", "has_audio": true, "titulo": "Reel Full HD — Kalimba Árbol de la Vida, Shekere y Panderos", "categoria": "videos", "fecha": "2024-08-17", "code": "C-yOXnuyEi_", "destacado": true, "origen": "Reel original Full HD 1080p MP4 con audio", "poster": "recursos/05_videos_y_reels/portadas/portada_2024-08-17_reel_kalimba_arbol_vida_costanera_villarrica_C-yOXnuyEi_.jpg", "caption": "Este finde en Costanera villarrica", "ubicacion": "Costanera Villarrica", "metricas": "62 me gusta · 6 comentarios · 1.111 vistas", "audio": "Mato Seco, Circuito Reggae — Salvação", "materiales": ["Kalimbas Árbol de la Vida", "Tambor de lengüetas", "Shekere", "Panderos", "Bolsa kraft con logo"], "descripcion": "El video de mayor calidad visual del archivo (1080×1920, 15.7s): recorre en detalle las kalimbas bajo luz solar, el sello circular, el shekere, los panderos y el empaque kraft oficial.", "uso_catalogo": "Video showcase principal de marca para web, feria digital y reels promocionales."}, {"id": "AM-31", "path": "recursos/05_videos_y_reels/2024-09-16_reel_pandero_cuero_chivo_congrio_C__XwmEyPXK.mp4", "name": "2024-09-16_reel_pandero_cuero_chivo_congrio_C__XwmEyPXK.mp4", "folder": "05_videos_y_reels", "kind": "video", "ext": "MP4", "width": 720, "height": 1280, "resolucion": "720 × 1280 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 226494, "size_human": "221 KB", "duration_s": 5.5, "vcodec": "h264", "has_audio": true, "titulo": "Reel — Pandero Cuero de Chivo y Cuero de Congrio (Cueca)", "categoria": "videos", "fecha": "2024-09-16", "code": "C__XwmEyPXK", "destacado": true, "origen": "Reel original MP4 (video + audio muxado)", "poster": "recursos/05_videos_y_reels/portadas/portada_2024-09-16_reel_pandero_cuero_chivo_congrio_C__XwmEyPXK.jpg", "caption": "Pandero cuero de chivo con bordes de cuero de congrio.", "ubicacion": "Villarrica, Chile", "metricas": "17 me gusta · 630 vistas", "audio": "Daniel Muñoz, Félix Llancafil, 3x7 Veintiuna — Si Tu Pecho Fuera Cárcel", "materiales": ["Cuero de chivo", "Cuero de congrio", "Tachuelas bronce", "Hojalata"], "descripcion": "Pieza audiovisual corta (5.5s) musicalizada con cueca chilena destacando los materiales nobles del pandero cuequero en primer plano.", "uso_catalogo": "Cápsula breve para campañas de Fiestas Patrias y difusión de identidad cuequera."}, {"id": "AM-32", "path": "recursos/05_videos_y_reels/2025-10-24_reel_taller_troquelado_sonajas_prensa_DQM_eeFkW4Q.mp4", "name": "2025-10-24_reel_taller_troquelado_sonajas_prensa_DQM_eeFkW4Q.mp4", "folder": "05_videos_y_reels", "kind": "video", "ext": "MP4", "width": 1080, "height": 1920, "resolucion": "1080 × 1920 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 903478, "size_human": "882 KB", "duration_s": 5.0, "vcodec": "vp9", "has_audio": true, "titulo": "Reel Full HD — Troquelado de Sonajas de Hojalata en Prensa", "categoria": "videos", "fecha": "2025-10-24", "code": "DQM_eeFkW4Q", "destacado": true, "origen": "Reel exclusivo (solo pestaña Reels) 1080p MP4", "poster": "recursos/05_videos_y_reels/portadas/portada_2025-10-24_reel_taller_troquelado_sonajas_prensa_DQM_eeFkW4Q.jpg", "caption": "(Sin texto)", "ubicacion": "Villarrica, Chile", "metricas": "12 me gusta · 3 comentarios · 667 vistas", "audio": "Bob Marley & The Wailers — Roots, Rock, Reggae", "materiales": ["Prensa mecánica antigua", "Hojalata", "Sonajas circulares"], "descripcion": "Clip Full HD de 5 segundos rescatado desde la pestaña Reels mostrando la fabricación artesanal de chapitas de pandero mediante troquelado mecánico.", "uso_catalogo": "Material de proceso artesanal («Cómo fabricamos cada pieza») y redes sociales."}, {"id": "AM-33", "path": "recursos/05_videos_y_reels/2026-09-04_reel_pandero_cuequero_primer_plano_Dc3usc2RHbB.mp4", "name": "2026-09-04_reel_pandero_cuequero_primer_plano_Dc3usc2RHbB.mp4", "folder": "05_videos_y_reels", "kind": "video", "ext": "MP4", "width": 720, "height": 1280, "resolucion": "720 × 1280 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 4136626, "size_human": "3.94 MB", "duration_s": 22.5, "vcodec": "h264", "has_audio": true, "titulo": "Reel — Recorrido de Panderos Cuequeros con Audio Original", "categoria": "videos", "fecha": "2026-09-04", "code": "Dc3usc2RHbB", "destacado": true, "origen": "Reel original MP4 (video + audio muxado)", "poster": "recursos/05_videos_y_reels/portadas/portada_2026-09-04_reel_pandero_cuequero_primer_plano_Dc3usc2RHbB.jpg", "caption": "(Sin texto)", "ubicacion": "Villarrica, Chile", "metricas": "34 me gusta · 3 comentarios · 534 vistas", "audio": "Audio original", "materiales": ["Panderos cuequeros", "Letrero Amaru Instrumentos", "Flautas y tambores"], "descripcion": "Video de 22.5 segundos recorriendo de cerca la colección de panderos hexagonales, sus colores, sonajas y el letrero tallado de la marca, conservando el audio original del registro.", "uso_catalogo": "Video demostrativo de catálogo digital, QR impreso y pauta publicitaria de panderos."}, {"id": "AM-34", "path": "recursos/05_videos_y_reels/2024-08-18_reel_evento_fiesta_longaniza_chillan_C-0te-qyoXA.mp4", "name": "2024-08-18_reel_evento_fiesta_longaniza_chillan_C-0te-qyoXA.mp4", "folder": "05_videos_y_reels", "kind": "video", "ext": "MP4", "width": 720, "height": 1280, "resolucion": "720 × 1280 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 227395, "size_human": "222 KB", "duration_s": 5.5, "vcodec": "h264", "has_audio": true, "titulo": "Reel Evento — Participación en Fiesta de la Longaniza (Chillán)", "categoria": "videos", "fecha": "2024-08-18", "code": "C-0te-qyoXA", "destacado": false, "origen": "Reel original MP4 (video + audio muxado)", "poster": "recursos/05_videos_y_reels/portadas/portada_2024-08-18_reel_evento_fiesta_longaniza_chillan_C-0te-qyoXA.jpg", "caption": "Nos vemos en Chillan \"fiesta de la longaniza\".", "ubicacion": "Chillán, Chile", "metricas": "10 me gusta · 4 comentarios · 951 vistas", "audio": "Los Tres — La Vida Que Yo He Pasado (Unplugged)", "materiales": ["Afiche de evento externo"], "descripcion": "Aviso de participación de Amaru Instrumentos en la Fiesta de la Longaniza de Chillán. Útil como historial de trayectoria y presencia en ferias nacionales.", "uso_catalogo": "Archivo histórico de trayectoria en ferias (no recomendado como pieza visual de producto)."}, {"id": "AM-35", "path": "recursos/05_videos_y_reels/2025-12-14_reel_evento_mercado_los_alamos_navidad_pucon_DSQzV3WEYDq.mp4", "name": "2025-12-14_reel_evento_mercado_los_alamos_navidad_pucon_DSQzV3WEYDq.mp4", "folder": "05_videos_y_reels", "kind": "video", "ext": "MP4", "width": 480, "height": 854, "resolucion": "480 × 854 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 3692091, "size_human": "3.52 MB", "duration_s": 20.1, "vcodec": "vp9", "has_audio": true, "titulo": "Reel Evento — Mercado Los Álamos Navidad (Pucón)", "categoria": "videos", "fecha": "2025-12-14", "code": "DSQzV3WEYDq", "destacado": false, "origen": "Reel exclusivo (solo pestaña Reels) MP4 con audio", "poster": "recursos/05_videos_y_reels/portadas/portada_2025-12-14_reel_evento_mercado_los_alamos_navidad_pucon_DSQzV3WEYDq.jpg", "caption": "!EVENTO SUSPENDIDO POR CLIMA!", "ubicacion": "Pucón, Chile", "metricas": "1 comentario · 206 vistas", "audio": "Mariah Carey — All I Want for Christmas Is You", "materiales": ["Video promocional de feria navideña"], "descripcion": "Clip de invitación a feria navideña en Mercado Los Álamos (Pucón), luego actualizado por suspensión climática.", "uso_catalogo": "Archivo histórico de calendario de ferias locales."}, {"id": "AM-36", "path": "recursos/05_videos_y_reels/portadas/portada_2023-10-29_reel_taller_calado_kalimba_sierra_Cy9kFh5Odrz.jpg", "name": "portada_2023-10-29_reel_taller_calado_kalimba_sierra_Cy9kFh5Odrz.jpg", "folder": "05_videos_y_reels/portadas", "kind": "image", "ext": "JPG", "width": 320, "height": 427, "resolucion": "320 × 427 px", "ratio": "3:4 (Vertical)", "size_bytes": 53506, "size_human": "52 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Portada Reel — Calado de Kalimba con Sierra Manual", "categoria": "portadas", "fecha": "2023-10-29", "code": "Cy9kFh5Odrz", "destacado": false, "origen": "Miniatura/Portada original del Reel", "caption": "(Sin texto)", "ubicacion": "Taller Amaru", "metricas": "320×427 px", "materiales": ["Orlando Ortiz en taller"], "descripcion": "Portada original del Reel de calado manual con sierra de marquetería.", "uso_catalogo": "Poster de reproductor de video (para impresión usar el fotograma limpio de carpeta Taller)."}, {"id": "AM-37", "path": "recursos/05_videos_y_reels/portadas/portada_2024-08-17_reel_kalimba_arbol_vida_costanera_villarrica_C-yOXnuyEi_.jpg", "name": "portada_2024-08-17_reel_kalimba_arbol_vida_costanera_villarrica_C-yOXnuyEi_.jpg", "folder": "05_videos_y_reels/portadas", "kind": "image", "ext": "JPG", "width": 720, "height": 1280, "resolucion": "720 × 1280 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 256234, "size_human": "250 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Portada Reel — Kalimba Árbol de la Vida Costanera Villarrica", "categoria": "portadas", "fecha": "2024-08-17", "code": "C-yOXnuyEi_", "destacado": false, "origen": "Miniatura/Portada original del Reel", "caption": "Este finde en Costanera villarrica", "ubicacion": "Costanera Villarrica", "metricas": "720×1280 px", "materiales": ["Kalimba redonda Árbol de la Vida"], "descripcion": "Imagen de portada vertical del Reel de kalimba y feria Costanera Villarrica.", "uso_catalogo": "Poster de reproductor de video."}, {"id": "AM-38", "path": "recursos/05_videos_y_reels/portadas/portada_2024-08-18_reel_evento_fiesta_longaniza_chillan_C-0te-qyoXA.jpg", "name": "portada_2024-08-18_reel_evento_fiesta_longaniza_chillan_C-0te-qyoXA.jpg", "folder": "05_videos_y_reels/portadas", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 186594, "size_human": "182 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Portada Reel — Fiesta de la Longaniza Chillán", "categoria": "portadas", "fecha": "2024-08-18", "code": "C-0te-qyoXA", "destacado": false, "origen": "Miniatura/Portada original del Reel", "caption": "Nos vemos en Chillan \"fiesta de la longaniza\".", "ubicacion": "Chillán, Chile", "metricas": "1080×1080 px", "materiales": ["Gráfica de evento"], "descripcion": "Portada cuadrada del Reel de programación artística de Fiesta de la Longaniza.", "uso_catalogo": "Poster de reproductor de video."}, {"id": "AM-39", "path": "recursos/05_videos_y_reels/portadas/portada_2024-09-16_reel_pandero_cuero_chivo_congrio_C__XwmEyPXK.jpg", "name": "portada_2024-09-16_reel_pandero_cuero_chivo_congrio_C__XwmEyPXK.jpg", "folder": "05_videos_y_reels/portadas", "kind": "image", "ext": "JPG", "width": 2040, "height": 1530, "resolucion": "2040 × 1530 px", "ratio": "4:3 (Horizontal)", "size_bytes": 458360, "size_human": "448 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Portada Reel — Pandero Cuero de Chivo y Congrio (2040×1530)", "categoria": "portadas", "fecha": "2024-09-16", "code": "C__XwmEyPXK", "destacado": false, "origen": "Miniatura/Portada original del Reel", "caption": "Pandero cuero de chivo con bordes de cuero de congrio.", "ubicacion": "Villarrica, Chile", "metricas": "2040×1530 px", "materiales": ["Portada de alta resolución"], "descripcion": "Portada original en máxima resolución del Reel de pandero (también indexada como foto estrella en la carpeta de Panderos Cuequeros).", "uso_catalogo": "Poster de reproductor de video y foto de alta resolución."}, {"id": "AM-40", "path": "recursos/05_videos_y_reels/portadas/portada_2025-10-24_reel_taller_troquelado_sonajas_prensa_DQM_eeFkW4Q.jpg", "name": "portada_2025-10-24_reel_taller_troquelado_sonajas_prensa_DQM_eeFkW4Q.jpg", "folder": "05_videos_y_reels/portadas", "kind": "image", "ext": "JPG", "width": 640, "height": 1136, "resolucion": "640 × 1136 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 153570, "size_human": "150 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Portada Reel — Troquelado de Sonajas en Prensa", "categoria": "portadas", "fecha": "2025-10-24", "code": "DQM_eeFkW4Q", "destacado": false, "origen": "Miniatura/Portada original del Reel", "caption": "(Sin texto)", "ubicacion": "Taller Amaru", "metricas": "640×1136 px", "materiales": ["Prensa troqueladora"], "descripcion": "Portada original del Reel exclusivo de troquelado de chapitas de hojalata.", "uso_catalogo": "Poster de reproductor de video."}, {"id": "AM-41", "path": "recursos/05_videos_y_reels/portadas/portada_2025-12-14_reel_evento_mercado_los_alamos_navidad_pucon_DSQzV3WEYDq.jpg", "name": "portada_2025-12-14_reel_evento_mercado_los_alamos_navidad_pucon_DSQzV3WEYDq.jpg", "folder": "05_videos_y_reels/portadas", "kind": "image", "ext": "JPG", "width": 640, "height": 1138, "resolucion": "640 × 1138 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 93514, "size_human": "91 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Portada Reel — Mercado Los Álamos Navidad Pucón", "categoria": "portadas", "fecha": "2025-12-14", "code": "DSQzV3WEYDq", "destacado": false, "origen": "Miniatura/Portada original del Reel", "caption": "!EVENTO SUSPENDIDO POR CLIMA!", "ubicacion": "Pucón, Chile", "metricas": "640×1138 px", "materiales": ["Gráfica de feria navideña"], "descripcion": "Portada vertical con tipografía geométrica blanca enmarcada del evento Mercado Los Álamos Navidad.", "uso_catalogo": "Poster de reproductor de video."}, {"id": "AM-42", "path": "recursos/05_videos_y_reels/portadas/portada_2026-09-04_reel_pandero_cuequero_primer_plano_Dc3usc2RHbB.jpg", "name": "portada_2026-09-04_reel_pandero_cuequero_primer_plano_Dc3usc2RHbB.jpg", "folder": "05_videos_y_reels/portadas", "kind": "image", "ext": "JPG", "width": 640, "height": 1136, "resolucion": "640 × 1136 px", "ratio": "9:16 (Vertical Reel)", "size_bytes": 60369, "size_human": "59 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Portada Reel — Pandero Cuequero Primer Plano", "categoria": "portadas", "fecha": "2026-09-04", "code": "Dc3usc2RHbB", "destacado": false, "origen": "Miniatura/Portada original del Reel", "caption": "(Sin texto)", "ubicacion": "Villarrica, Chile", "metricas": "640×1136 px", "materiales": ["Pandero cuequero"], "descripcion": "Portada vertical original del Reel de panderos cuequeros.", "uso_catalogo": "Poster de reproductor de video."}, {"id": "AM-43", "path": "recursos/06_afiches_eventos_terceros/2022-07-10_afiche_dia_de_la_cueca_villarrica_Cfz6mG_LUBb.jpg", "name": "2022-07-10_afiche_dia_de_la_cueca_villarrica_Cfz6mG_LUBb.jpg", "folder": "06_afiches_eventos_terceros", "kind": "image", "ext": "JPG", "width": 1013, "height": 1180, "resolucion": "1013 × 1180 px", "ratio": "1013:1180 (Vertical)", "size_bytes": 416241, "size_human": "406 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Afiche Externo — Día de la Cueca y la Cuequera (Villarrica)", "categoria": "afiches", "fecha": "2022-07-10", "code": "Cfz6mG_LUBb", "destacado": false, "origen": "Publicación original (flyer municipal)", "caption": "(Sin texto)", "ubicacion": "Gimnasio Municipal Carlos Martínez, Villarrica", "metricas": "6 me gusta", "materiales": ["Pieza gráfica externa (Ilustre Municipalidad de Villarrica)"], "descripcion": "Afiche del encuentro folclórico municipal por el Día de la Cueca en Villarrica (con Grupo Entremares y Los Corraleros de Cautín), reforzando el arraigo cuequero de la marca.", "uso_catalogo": "Respaldo histórico del vínculo con la comunidad cuequera de Villarrica."}, {"id": "AM-44", "path": "recursos/06_afiches_eventos_terceros/2024-07-12_afiche_14_feria_dulce_y_turismo_C9VnZ6HSQhL.jpg", "name": "2024-07-12_afiche_14_feria_dulce_y_turismo_C9VnZ6HSQhL.jpg", "folder": "06_afiches_eventos_terceros", "kind": "image", "ext": "JPG", "width": 904, "height": 904, "resolucion": "904 × 904 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 223962, "size_human": "219 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Afiche Externo — 14ª Feria Dulce y Turismo", "categoria": "afiches", "fecha": "2024-07-12", "code": "C9VnZ6HSQhL", "destacado": false, "origen": "Publicación original (flyer de terceros)", "caption": "(Sin texto)", "ubicacion": "La Araucanía", "metricas": "6 me gusta", "materiales": ["Pieza gráfica externa"], "descripcion": "Flyer promocional de la 14ª Feria Dulce y Turismo (12, 13 y 14 de julio), donde Amaru Instrumentos participó en el rubro artesanía.", "uso_catalogo": "Respaldo histórico de eventos y ferias regionales."}, {"id": "AM-45", "path": "recursos/06_afiches_eventos_terceros/2024-10-03_afiche_4to_festival_kutralkura_vilcun_DApDMukOMBj.jpg", "name": "2024-10-03_afiche_4to_festival_kutralkura_vilcun_DApDMukOMBj.jpg", "folder": "06_afiches_eventos_terceros", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 515331, "size_human": "503 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Afiche Externo — 4to Festival Kütralkura (Plaza de Armas Vilcún)", "categoria": "afiches", "fecha": "2024-10-03", "code": "DApDMukOMBj", "destacado": false, "origen": "Publicación original (flyer de terceros)", "caption": "(Sin texto)", "ubicacion": "Vilcún, La Araucanía", "metricas": "20 me gusta · 1 comentario", "materiales": ["Pieza gráfica externa"], "descripcion": "Afiche principal ilustrado del 4to Festival Kütralkura — Patrimonio Natural y Cultural de la Comuna de Vilcún.", "uso_catalogo": "Respaldo histórico de participación en ferias de patrimonio."}, {"id": "AM-46", "path": "recursos/06_afiches_eventos_terceros/2024-10-04_afiche_programacion_4to_festival_kutralkura_DAsyGjCOlrZ.jpg", "name": "2024-10-04_afiche_programacion_4to_festival_kutralkura_DAsyGjCOlrZ.jpg", "folder": "06_afiches_eventos_terceros", "kind": "image", "ext": "JPG", "width": 1080, "height": 1080, "resolucion": "1080 × 1080 px", "ratio": "1:1 (Cuadrada)", "size_bytes": 565429, "size_human": "552 KB", "duration_s": null, "vcodec": null, "has_audio": null, "titulo": "Afiche Externo — Programación 4to Festival Kütralkura (6 Oct 2024)", "categoria": "afiches", "fecha": "2024-10-04", "code": "DAsyGjCOlrZ", "destacado": false, "origen": "Publicación original (flyer de terceros)", "caption": "Por ahí nos vemos", "ubicacion": "Vilcún, Geoparque Kütralkura", "metricas": "9 me gusta", "materiales": ["Pieza gráfica externa (CORE / Municipalidad de Vilcún / UNESCO)"], "descripcion": "Afiche de terceros con la programación musical del 4to Festival Kütralkura (Ensamble Kurruf, Gigantes del Reciclaje, Plataforma Azul, Paz Quintana). Separado para preservar la coherencia visual de la marca.", "uso_catalogo": "Respaldo histórico de participación en festivales culturales."}];
+
+    const SWATCHES = [
+      { name: 'Nogal Pirograbado', hex: '#3B2216', role: 'Primario oscuro' },
+      { name: 'Secuoya / Terracota', hex: '#A46443', role: 'Identitario madera' },
+      { name: 'Alerce / Lingue', hex: '#D8B794', role: 'Madera clara' },
+      { name: 'Pergamino Cuero', hex: '#EDE4D6', role: 'Fondo neutro' },
+      { name: 'Carbón Exhibición', hex: '#1C1A19', role: 'Contraste catálogo' },
+      { name: 'Rojo Cuequero', hex: '#B92B27', role: 'Borde pandero' },
+      { name: 'Bronce Tachuelas', hex: '#B8934A', role: 'Acento metálico' },
+      { name: 'Ciruela Artesanal', hex: '#7A2E6E', role: 'Congrio / Tinte' },
+      { name: 'Mostaza Folclórica', hex: '#D4A12A', role: 'Borde pandero' },
+      { name: 'Azul Cobalto', hex: '#24539E', role: 'Borde pandero' }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', label: 'Todos los recursos' },
+      { id: 'panderos', label: '★ Panderos Cuequeros' },
+      { id: 'kalimbas', label: '★ Kalimbas' },
+      { id: 'otros_instrumentos', label: '★ Otros Instrumentos' },
+      { id: 'marca', label: 'Marca y Logotipos' },
+      { id: 'taller', label: 'Taller y Proceso' },
+      { id: 'ferias', label: 'Ferias y Exhibición' },
+      { id: 'videos', label: 'Videos y Reels MP4' },
+      { id: 'portadas', label: 'Portadas de Reels' },
+      { id: 'afiches', label: 'Afiches Externos' }
+    ];
+
+    const CAT_LABELS = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label.replace(/^★\s*/, '')]));
+
+    const state = {
+      cat: 'all',
+      kind: 'all',
+      onlyFeatured: false,
+      query: '',
+      view: 'grid',
+      selected: new Set(JSON.parse(localStorage.getItem('amaru_selected') || '[]')),
+      filtered: [...ASSETS],
+      modalIdx: -1
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(label || 'Copiado al portapapeles'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label || 'Copiado al portapapeles');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderSwatches() {
+      const grid = document.getElementById('swatchGrid');
+      grid.innerHTML = SWATCHES.map(s => `
+        <button class="swatch" type="button" onclick="copyText('${s.hex}', 'Color ${s.name} (${s.hex}) copiado')">
+          <span class="swatch-color" style="background:${s.hex}"></span>
+          <span class="swatch-info">
+            <span class="swatch-name">${s.name}</span>
+            <span class="swatch-hex">${s.hex}</span>
+            <span class="swatch-role">${s.role}</span>
+          </span>
+        </button>
+      `).join('');
+    }
+
+    function renderCatPills() {
+      const wrap = document.getElementById('catPills');
+      wrap.innerHTML = CATEGORIES.map(c => {
+        const count = c.id === 'all' ? ASSETS.length : ASSETS.filter(a => a.categoria === c.id).length;
+        const active = state.cat === c.id ? 'active' : '';
+        return `<button class="cat-pill ${active}" type="button" data-cat="${c.id}">${c.label} <span class="cnt">${count}</span></button>`;
+      }).join('');
+      wrap.querySelectorAll('.cat-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cat = btn.dataset.cat;
+          renderCatPills();
+          applyFilters();
+        });
+      });
+    }
+
+    function applyFilters() {
+      const q = state.query.trim().toLowerCase();
+      state.filtered = ASSETS.filter(a => {
+        if (state.cat !== 'all' && a.categoria !== state.cat) return false;
+        if (state.kind !== 'all' && a.kind !== state.kind) return false;
+        if (state.onlyFeatured && !a.destacado) return false;
+        if (q) {
+          const hay = [
+            a.id, a.titulo, a.descripcion, a.uso_catalogo, a.caption, a.ubicacion,
+            a.code, a.fecha, a.name, a.folder, a.audio, ...(a.materiales || [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      renderCatalog();
+    }
+
+    function toggleSelect(id) {
+      if (state.selected.has(id)) {
+        state.selected.delete(id);
+        showToast(`${id} quitado de tu selección`);
+      } else {
+        state.selected.add(id);
+        showToast(`${id} agregado a tu selección`);
+      }
+      localStorage.setItem('amaru_selected', JSON.stringify([...state.selected]));
+      updateSelectionUI();
+      renderCatalog();
+      if (state.modalIdx >= 0) renderModalContent();
+    }
+
+    function updateSelectionUI() {
+      document.getElementById('selCount').textContent = state.selected.size;
+      const body = document.getElementById('drawerBody');
+      if (state.selected.size === 0) {
+        body.innerHTML = `<p class="card-desc">Aún no has marcado recursos. Usa el botón <strong>+ Seleccionar</strong> en cualquier imagen o video para armar tu lista curada de catálogo.</p>`;
+        return;
+      }
+      const items = ASSETS.filter(a => state.selected.has(a.id));
+      body.innerHTML = items.map(a => {
+        const thumb = a.kind === 'video' ? (a.poster || '') : a.path;
+        return `
+          <div class="drawer-item">
+            <img src="${thumb}" alt="${escapeHtml(a.titulo)}" />
+            <div style="flex:1;min-width:0">
+              <div style="font-size:0.78rem;font-weight:700;color:var(--secuoya)">${a.id} · ${a.resolucion}</div>
+              <div style="font-size:0.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.titulo)}</div>
+              <div class="mono" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${a.name}</div>
+            </div>
+            <button class="modal-close" style="width:28px;height:28px;font-size:0.85rem" type="button" onclick="toggleSelect('${a.id}')" title="Quitar">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCatalog() {
+      const summary = document.getElementById('resultsSummary');
+      summary.innerHTML = `Mostrando <strong>${state.filtered.length}</strong> de ${ASSETS.length} recursos`;
+      const container = document.getElementById('catalogContainer');
+
+      if (state.filtered.length === 0) {
+        container.innerHTML = `<div class="panel" style="text-align:center;padding:42px">
+          <h3 class="panel-title">Sin coincidencias</h3>
+          <p class="panel-sub">Prueba limpiando el buscador o cambiando el filtro de categoría.</p>
+        </div>`;
+        return;
+      }
+
+      if (state.view === 'table') {
+        container.innerHTML = `
+          <div class="table-wrap">
+            <table class="tech-table">
+              <thead>
+                <tr>
+                  <th>Vista</th>
+                  <th>ID</th>
+                  <th>Título y Descripción</th>
+                  <th>Categoría</th>
+                  <th>Tipo</th>
+                  <th>Resolución / Duración</th>
+                  <th>Peso</th>
+                  <th>Fecha</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${state.filtered.map((a, i) => {
+                  const thumb = a.kind === 'video' ? (a.poster || '') : a.path;
+                  const isSel = state.selected.has(a.id);
+                  return `
+                    <tr>
+                      <td><img class="tbl-thumb" src="${thumb}" alt="${escapeHtml(a.titulo)}" onclick="openModal(${i})" loading="lazy" /></td>
+                      <td><strong>${a.id}</strong>${a.destacado ? ' <span style="color:var(--secuoya)">★</span>' : ''}</td>
+                      <td>
+                        <div style="font-weight:700;color:var(--walnut)">${escapeHtml(a.titulo)}</div>
+                        <div class="mono">${escapeHtml(a.path)}</div>
+                      </td>
+                      <td>${escapeHtml(CAT_LABELS[a.categoria])}</td>
+                      <td>${a.kind === 'video' ? 'MP4' : a.ext}</td>
+                      <td>${a.resolucion}${a.duration_s ? ` · ${a.duration_s}s` : ''}</td>
+                      <td>${a.size_human}</td>
+                      <td>${a.fecha}</td>
+                      <td style="white-space:nowrap">
+                        <button class="act-btn" style="padding:5px 8px" type="button" onclick="openModal(${i})">Ver</button>
+                        <button class="act-btn ${isSel ? 'is-sel' : ''}" style="padding:5px 8px" type="button" onclick="toggleSelect('${a.id}')">${isSel ? '✓' : '+'}</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `<div class="catalog-grid">${state.filtered.map((a, i) => {
+        const isSel = state.selected.has(a.id);
+        const containClass = (a.categoria === 'marca' && a.ext === 'PNG') ? 'contain' : '';
+        const mediaHtml = a.kind === 'video'
+          ? `<video controls preload="metadata" poster="${a.poster || ''}" src="${a.path}"></video>`
+          : `<img src="${a.path}" alt="${escapeHtml(a.titulo)}" loading="lazy" onclick="openModal(${i})" />`;
+        const extraBadge = a.kind === 'video'
+          ? `<span class="badge badge-video">▶ ${a.duration_s}s · ${a.has_audio ? 'Con audio' : 'Sin audio'}</span>`
+          : `<span class="badge badge-res">${a.ext} · ${a.resolucion}</span>`;
+
+        return `
+          <article class="asset-card ${isSel ? 'selected' : ''}">
+            <div class="media-stage ${containClass}">
+              ${mediaHtml}
+              <div class="stage-badges">
+                <div class="badge-group">
+                  <span class="badge badge-id">${a.id}</span>
+                  ${a.destacado ? '<span class="badge badge-star">★ Destacado</span>' : ''}
+                </div>
+                ${extraBadge}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="card-kicker">
+                <span>${escapeHtml(CAT_LABELS[a.categoria])}</span>
+                <span class="date">${a.fecha} · ${a.code}</span>
+              </div>
+              <h3 class="card-title">${escapeHtml(a.titulo)}</h3>
+              <p class="card-desc">${escapeHtml(a.descripcion)}</p>
+              <div class="chip-list">
+                ${(a.materiales || []).slice(0, 4).map(m => `<span class="chip">${escapeHtml(m)}</span>`).join('')}
+              </div>
+              <div class="spec-grid">
+                <div class="spec-item"><span class="spec-k">Resolución / Ratio</span><span class="spec-v">${a.resolucion} · ${a.ratio}</span></div>
+                <div class="spec-item"><span class="spec-k">Formato / Peso</span><span class="spec-v">${a.ext} · ${a.size_human}</span></div>
+                <div class="spec-item"><span class="spec-k">Origen / Ubicación</span><span class="spec-v">${escapeHtml(a.ubicacion || a.origen)}</span></div>
+                <div class="spec-item"><span class="spec-k">${a.kind === 'video' ? 'Pista de Audio' : 'Métricas IG'}</span><span class="spec-v">${escapeHtml(a.audio || a.metricas || '—')}</span></div>
+              </div>
+              <p class="usage-note"><strong>Uso sugerido:</strong>${escapeHtml(a.uso_catalogo)}</p>
+              <div class="card-actions">
+                <button class="act-btn primary" type="button" onclick="openModal(${i})">Ampliar ficha</button>
+                <button class="act-btn ${isSel ? 'is-sel' : ''}" type="button" onclick="toggleSelect('${a.id}')">${isSel ? '✓ En selección' : '+ Seleccionar'}</button>
+                <button class="act-btn" type="button" onclick="copyText('${a.path}', 'Ruta de ${a.id} copiada')">Copiar ruta</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('')}</div>`;
+    }
+
+    function openModal(filteredIndex) {
+      state.modalIdx = filteredIndex;
+      renderModalContent();
+      document.getElementById('modalBackdrop').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openModalByPath(path) {
+      let idx = state.filtered.findIndex(a => a.path === path);
+      if (idx === -1) {
+        state.cat = 'all';
+        state.kind = 'all';
+        state.onlyFeatured = false;
+        state.query = '';
+        document.getElementById('searchInput').value = '';
+        renderCatPills();
+        applyFilters();
+        idx = state.filtered.findIndex(a => a.path === path);
+      }
+      if (idx >= 0) openModal(idx);
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+      document.getElementById('modalMediaContent').innerHTML = '';
+      document.body.style.overflow = '';
+      state.modalIdx = -1;
+    }
+
+    function renderModalContent() {
+      const a = state.filtered[state.modalIdx];
+      if (!a) return;
+      const isSel = state.selected.has(a.id);
+      document.getElementById('modalBadge').textContent = `${a.id} · ${CAT_LABELS[a.categoria]} · ${a.fecha}`;
+      document.getElementById('modalTitle').textContent = a.titulo;
+      document.getElementById('modalDesc').textContent = a.descripcion;
+      document.getElementById('modalUsage').innerHTML = `<strong>Uso recomendado en catálogo:</strong> ${escapeHtml(a.uso_catalogo)}`;
+      document.getElementById('modalPath').textContent = a.path;
+
+      const mediaBox = document.getElementById('modalMediaContent');
+      mediaBox.innerHTML = a.kind === 'video'
+        ? `<video controls autoplay poster="${a.poster || ''}" src="${a.path}"></video>`
+        : `<img src="${a.path}" alt="${escapeHtml(a.titulo)}" />`;
+
+      const kv = [
+        ['Resolución', a.resolucion],
+        ['Proporción', a.ratio],
+        ['Formato / Peso', `${a.ext} · ${a.size_human}`],
+        ['Código Instagram', a.code],
+        ['Origen', a.origen],
+        ['Ubicación', a.ubicacion || '—'],
+        ['Métricas IG', a.metricas || '—'],
+        ['Caption original', a.caption || '—'],
+      ];
+      if (a.kind === 'video') {
+        kv.push(['Duración / Códec', `${a.duration_s}s · ${(a.vcodec || '').toUpperCase()}`]);
+        kv.push(['Audio', a.audio || (a.has_audio ? 'Con audio' : 'Sin pista de audio')]);
+      }
+      document.getElementById('modalKv').innerHTML = kv.map(([k, v]) =>
+        `<div class="spec-item"><span class="spec-k">${escapeHtml(k)}</span><span class="spec-v" style="white-space:normal">${escapeHtml(v)}</span></div>`
+      ).join('');
+
+      document.getElementById('modalChips').innerHTML = (a.materiales || []).map(m =>
+        `<span class="chip">${escapeHtml(m)}</span>`
+      ).join('');
+
+      document.getElementById('modalActions').innerHTML = `
+        <button class="act-btn ${isSel ? 'is-sel' : 'primary'}" type="button" onclick="toggleSelect('${a.id}')">${isSel ? '✓ Quitar de selección' : '+ Agregar a selección'}</button>
+        <button class="act-btn" type="button" onclick="copyText('${a.path}', 'Ruta copiada')">Copiar ruta</button>
+        <a class="act-btn" href="${a.path}" target="_blank" rel="noopener">Abrir archivo ↗</a>
+      `;
+    }
+
+    // Eventos
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.query = e.target.value;
+      applyFilters();
+    });
+
+    document.getElementById('btnOnlyFeatured').addEventListener('click', e => {
+      state.onlyFeatured = !state.onlyFeatured;
+      e.currentTarget.classList.toggle('active', state.onlyFeatured);
+      applyFilters();
+    });
+
+    document.querySelectorAll('[data-kind]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-kind]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.kind = btn.dataset.kind;
+        applyFilters();
+      });
+    });
+
+    document.getElementById('viewGridBtn').addEventListener('click', () => {
+      state.view = 'grid';
+      document.getElementById('viewGridBtn').classList.add('active');
+      document.getElementById('viewTableBtn').classList.remove('active');
+      renderCatalog();
+    });
+    document.getElementById('viewTableBtn').addEventListener('click', () => {
+      state.view = 'table';
+      document.getElementById('viewTableBtn').classList.add('active');
+      document.getElementById('viewGridBtn').classList.remove('active');
+      renderCatalog();
+    });
+
+    document.getElementById('modalClose').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+    document.getElementById('modalPrev').addEventListener('click', () => {
+      if (state.modalIdx < 0) return;
+      state.modalIdx = (state.modalIdx - 1 + state.filtered.length) % state.filtered.length;
+      renderModalContent();
+    });
+    document.getElementById('modalNext').addEventListener('click', () => {
+      if (state.modalIdx < 0) return;
+      state.modalIdx = (state.modalIdx + 1) % state.filtered.length;
+      renderModalContent();
+    });
+    document.addEventListener('keydown', e => {
+      if (state.modalIdx < 0) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') document.getElementById('modalPrev').click();
+      if (e.key === 'ArrowRight') document.getElementById('modalNext').click();
+    });
+
+    document.getElementById('openDrawerBtn').addEventListener('click', () => {
+      document.getElementById('selectionDrawer').classList.add('open');
+    });
+    document.getElementById('closeDrawerBtn').addEventListener('click', () => {
+      document.getElementById('selectionDrawer').classList.remove('open');
+    });
+    document.getElementById('clearSelectionBtn').addEventListener('click', () => {
+      state.selected.clear();
+      localStorage.setItem('amaru_selected', '[]');
+      updateSelectionUI();
+      renderCatalog();
+      showToast('Selección limpiada');
+    });
+    document.getElementById('copySelectionBtn').addEventListener('click', () => {
+      if (state.selected.size === 0) return showToast('No hay recursos seleccionados');
+      const lines = ASSETS.filter(a => state.selected.has(a.id)).map(a =>
+        `- [${a.id}] ${a.titulo} (${a.resolucion}, ${a.size_human}) -> ${a.path}`
+      );
+      copyText(lines.join('\n'), `${lines.length} recursos copiados al portapapeles`);
+    });
+
+    // Inicialización
+    renderSwatches();
+    renderCatPills();
+    updateSelectionUI();
+    applyFilters();
+  </script>
+</body>
+</html>

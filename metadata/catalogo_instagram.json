@@ -1,0 +1,313 @@
+{
+  "cuenta": {
+    "username": "amaru_instrumentos",
+    "url": "https://www.instagram.com/amaru_instrumentos/",
+    "nombre_visible": "Orlando Ortiz",
+    "ubicacion": "Villarrica, IX Región de La Araucanía, Chile",
+    "publicaciones_grilla": 21,
+    "reels_exclusivos": 2,
+    "total_publicaciones_rescatadas": 23,
+    "seguidores": 930,
+    "seguidos": 421,
+    "biografia": "",
+    "correo_detectado_en_bolsa_kraft": "amaruinstrumentos@hotmail.com (verificar extensión final en impresión física)",
+    "precio_referencial_pandero_clp": 32000,
+    "canal_online_mencionado": "Mercado Libre"
+  },
+  "publicaciones": [
+    {
+      "code": "Dc3usc2RHbB",
+      "tipo": "reel",
+      "fecha_iso": "2026-09-04T15:40:49Z",
+      "categoria": "primeros_planos_panderos",
+      "ubicacion": null,
+      "caption": "",
+      "likes": 34,
+      "comentarios": 3,
+      "reproducciones": 534,
+      "audio": "Audio original",
+      "archivo_principal": "recursos/05_videos_y_reels/2026-09-04_reel_pandero_cuequero_primer_plano_Dc3usc2RHbB.mp4",
+      "derivados_clave": [
+        "recursos/01_primeros_planos_productos/panderos_cuequeros/2026-09-04_pandero_cuequero_primer_plano_frame_Dc3usc2RHbB.jpg",
+        "recursos/01_primeros_planos_productos/panderos_cuequeros/2026-09-04_panderos_cuequeros_exhibicion_frame_Dc3usc2RHbB.jpg"
+      ]
+    },
+    {
+      "code": "DbtU4WrRRr6",
+      "tipo": "foto",
+      "fecha_iso": "2026-08-06T18:10:41Z",
+      "categoria": "taller_y_proceso_artesanal",
+      "ubicacion": null,
+      "caption": "",
+      "likes": 31,
+      "comentarios": 2,
+      "archivo_principal": "recursos/03_taller_y_proceso_artesanal/2026-08-06_taller_banco_kalimbas_cajon_en_proceso_DbtU4WrRRr6.jpg"
+    },
+    {
+      "code": "DSQzV3WEYDq",
+      "tipo": "reel_exclusivo",
+      "fecha_iso": "2025-12-14T23:36:46Z",
+      "categoria": "eventos_terceros",
+      "ubicacion": null,
+      "caption": "!EVENTO SUSPENDIDO POR CLIMA!",
+      "comentarios": 1,
+      "reproducciones": 206,
+      "audio": "Mariah Carey - All I Want for Christmas Is You",
+      "archivo_principal": "recursos/05_videos_y_reels/2025-12-14_reel_evento_mercado_los_alamos_navidad_pucon_DSQzV3WEYDq.mp4"
+    },
+    {
+      "code": "DQM_eeFkW4Q",
+      "tipo": "reel_exclusivo",
+      "fecha_iso": "2025-10-24T19:02:36Z",
+      "categoria": "taller_y_proceso_artesanal",
+      "ubicacion": null,
+      "caption": "",
+      "likes": 12,
+      "comentarios": 3,
+      "reproducciones": 667,
+      "audio": "Bob Marley & The Wailers - Roots, Rock, Reggae",
+      "archivo_principal": "recursos/05_videos_y_reels/2025-10-24_reel_taller_troquelado_sonajas_prensa_DQM_eeFkW4Q.mp4",
+      "derivados_clave": [
+        "recursos/03_taller_y_proceso_artesanal/2025-10-24_proceso_troquelado_sonajas_prensa_frame_DQM_eeFkW4Q.jpg"
+      ]
+    },
+    {
+      "code": "DBO0ShrOYTF",
+      "tipo": "foto",
+      "fecha_iso": "2024-10-17T16:12:22Z",
+      "categoria": "ferias_y_exhibicion",
+      "ubicacion": "Costanera Playa Villarrica",
+      "caption": "",
+      "likes": 51,
+      "comentarios": 9,
+      "archivo_principal": "recursos/04_ferias_y_exhibicion/2024-10-17_puesto_feria_costanera_playa_villarrica_DBO0ShrOYTF.jpg"
+    },
+    {
+      "code": "DBCQq5Xy_-D",
+      "tipo": "foto",
+      "fecha_iso": "2024-10-12T19:10:14Z",
+      "categoria": "primeros_planos_panderos_y_marca",
+      "ubicacion": "Villarrica, IX Región De La Araucanía, Chile",
+      "caption": "",
+      "likes": 49,
+      "comentarios": 11,
+      "archivo_principal": "recursos/01_primeros_planos_productos/panderos_cuequeros/2024-10-12_panderos_cuequeros_con_letrero_amaru_DBCQq5Xy_-D.jpg",
+      "derivados_clave": [
+        "recursos/02_marca_y_logotipos/letrero_tallado_amaru_instrumentos_recorte_DBCQq5Xy_-D.png"
+      ]
+    },
+    {
+      "code": "DAsyGjCOlrZ",
+      "tipo": "foto",
+      "fecha_iso": "2024-10-04T10:59:05Z",
+      "categoria": "afiches_eventos_terceros",
+      "ubicacion": null,
+      "caption": "Por ahí nos vemos",
+      "likes": 9,
+      "comentarios": 0,
+      "archivo_principal": "recursos/06_afiches_eventos_terceros/2024-10-04_afiche_programacion_4to_festival_kutralkura_DAsyGjCOlrZ.jpg"
+    },
+    {
+      "code": "DApDMukOMBj",
+      "tipo": "foto",
+      "fecha_iso": "2024-10-03T00:11:30Z",
+      "categoria": "afiches_eventos_terceros",
+      "ubicacion": null,
+      "caption": "",
+      "likes": 20,
+      "comentarios": 1,
+      "archivo_principal": "recursos/06_afiches_eventos_terceros/2024-10-03_afiche_4to_festival_kutralkura_vilcun_DApDMukOMBj.jpg"
+    },
+    {
+      "code": "C__YC-Aysls",
+      "tipo": "foto",
+      "fecha_iso": "2024-09-16T19:45:34Z",
+      "categoria": "taller_y_proceso_artesanal",
+      "ubicacion": null,
+      "caption": "Cuero de congrio para bordes de  panderos .",
+      "likes": 12,
+      "comentarios": 0,
+      "archivo_principal": "recursos/03_taller_y_proceso_artesanal/2024-09-16_proceso_corte_cuero_congrio_bordes_C__YC-Aysls.jpg"
+    },
+    {
+      "code": "C__XwmEyPXK",
+      "tipo": "reel",
+      "fecha_iso": "2024-09-16T19:43:45Z",
+      "categoria": "primeros_planos_panderos",
+      "ubicacion": null,
+      "caption": "Pandero cuero de chivo con bordes de cuero de congrio.",
+      "likes": 17,
+      "comentarios": 0,
+      "reproducciones": 630,
+      "audio": "Daniel Muñoz, Félix Llancafil, 3x7 Veintiuna - Si Tu Pecho Fuera Cárcel",
+      "archivo_principal": "recursos/05_videos_y_reels/2024-09-16_reel_pandero_cuero_chivo_congrio_C__XwmEyPXK.mp4",
+      "derivados_clave": [
+        "recursos/01_primeros_planos_productos/panderos_cuequeros/2024-09-16_pandero_cuequero_cuero_chivo_congrio_HD_C__XwmEyPXK.jpg"
+      ]
+    },
+    {
+      "code": "C-0te-qyoXA",
+      "tipo": "reel",
+      "fecha_iso": "2024-08-18T19:50:57Z",
+      "categoria": "eventos_terceros",
+      "ubicacion": null,
+      "caption": "Nos vemos en Chillan \"fiesta de la longaniza\".",
+      "likes": 10,
+      "comentarios": 4,
+      "reproducciones": 951,
+      "audio": "Los Tres - La Vida Que Yo He Pasado (Unplugged)",
+      "archivo_principal": "recursos/05_videos_y_reels/2024-08-18_reel_evento_fiesta_longaniza_chillan_C-0te-qyoXA.mp4"
+    },
+    {
+      "code": "C-yOXnuyEi_",
+      "tipo": "reel",
+      "fecha_iso": "2024-08-17T20:40:29Z",
+      "categoria": "primeros_planos_kalimbas_y_marca",
+      "ubicacion": null,
+      "caption": "Este finde en Costanera villarrica",
+      "likes": 62,
+      "comentarios": 6,
+      "reproducciones": 1111,
+      "audio": "Mato Seco, Circuito Reggae - Salvação",
+      "archivo_principal": "recursos/05_videos_y_reels/2024-08-17_reel_kalimba_arbol_vida_costanera_villarrica_C-yOXnuyEi_.mp4",
+      "derivados_clave": [
+        "recursos/01_primeros_planos_productos/kalimbas/2024-08-17_kalimba_redonda_arbol_vida_sello_HD_frame01_C-yOXnuyEi_.jpg",
+        "recursos/01_primeros_planos_productos/kalimbas/2024-08-17_kalimbas_y_shekere_mesa_HD_frame02_C-yOXnuyEi_.jpg",
+        "recursos/01_primeros_planos_productos/kalimbas/2024-08-17_kalimba_pandero_bolsa_marca_HD_frame03_C-yOXnuyEi_.jpg",
+        "recursos/02_marca_y_logotipos/logotipo_impreso_bolsa_kraft_hecho_a_mano_C-yOXnuyEi_.png"
+      ]
+    },
+    {
+      "code": "C-EiFIyOH-M",
+      "tipo": "foto",
+      "fecha_iso": "2024-07-31T02:46:40Z",
+      "categoria": "taller_y_proceso_artesanal",
+      "ubicacion": "Huincacara",
+      "caption": "",
+      "likes": 13,
+      "comentarios": 0,
+      "archivo_principal": "recursos/03_taller_y_proceso_artesanal/2024-07-31_proceso_lijado_bastidor_hexagonal_pandero_C-EiFIyOH-M.jpg"
+    },
+    {
+      "code": "C-Ehqi0OxWR",
+      "tipo": "foto",
+      "fecha_iso": "2024-07-31T02:43:02Z",
+      "categoria": "taller_y_proceso_artesanal",
+      "ubicacion": "Huincacara",
+      "caption": "",
+      "likes": 11,
+      "comentarios": 0,
+      "archivo_principal": "recursos/03_taller_y_proceso_artesanal/2024-07-31_proceso_bastidores_hexagonales_ranurados_C-Ehqi0OxWR.jpg"
+    },
+    {
+      "code": "C9VnZ6HSQhL",
+      "tipo": "foto",
+      "fecha_iso": "2024-07-12T21:28:53Z",
+      "categoria": "afiches_eventos_terceros",
+      "ubicacion": null,
+      "caption": "",
+      "likes": 6,
+      "comentarios": 0,
+      "archivo_principal": "recursos/06_afiches_eventos_terceros/2024-07-12_afiche_14_feria_dulce_y_turismo_C9VnZ6HSQhL.jpg"
+    },
+    {
+      "code": "CzkEDOZOiEz",
+      "tipo": "foto",
+      "fecha_iso": "2023-11-12T22:54:37Z",
+      "categoria": "primeros_planos_kalimbas_y_marca",
+      "ubicacion": "Villarrica Araucanía Chile",
+      "caption": "",
+      "likes": 62,
+      "comentarios": 2,
+      "archivo_principal": "recursos/01_primeros_planos_productos/kalimbas/2023-11-12_coleccion_kalimbas_y_placa_pirograbada_CzkEDOZOiEz.jpg",
+      "derivados_clave": [
+        "recursos/02_marca_y_logotipos/placa_pirograbada_kalimba_historia_CzkEDOZOiEz.png"
+      ]
+    },
+    {
+      "code": "Cy9kFh5Odrz",
+      "tipo": "reel",
+      "fecha_iso": "2023-10-29T00:04:15Z",
+      "categoria": "taller_y_proceso_artesanal",
+      "ubicacion": null,
+      "caption": "",
+      "likes": 38,
+      "comentarios": 1,
+      "reproducciones": 2277,
+      "audio": null,
+      "archivo_principal": "recursos/05_videos_y_reels/2023-10-29_reel_taller_calado_kalimba_sierra_Cy9kFh5Odrz.mp4",
+      "derivados_clave": [
+        "recursos/03_taller_y_proceso_artesanal/2023-10-29_proceso_calado_arbol_vida_marqueteria_frame_Cy9kFh5Odrz.jpg"
+      ]
+    },
+    {
+      "code": "CmCDmzYLvmn",
+      "tipo": "foto",
+      "fecha_iso": "2022-12-11T15:08:26Z",
+      "categoria": "primeros_planos_kalimbas",
+      "ubicacion": null,
+      "caption": "Madera Lingue y alerce.",
+      "likes": 56,
+      "comentarios": 2,
+      "archivo_principal": "recursos/01_primeros_planos_productos/kalimbas/2022-12-11_kalimbas_lingue_alerce_primer_plano_CmCDmzYLvmn.jpg",
+      "derivados_clave": [
+        "recursos/02_marca_y_logotipos/sello_circular_amaru_hecho_en_chile_CmCDmzYLvmn.png"
+      ]
+    },
+    {
+      "code": "Cfz6mG_LUBb",
+      "tipo": "foto",
+      "fecha_iso": "2022-07-10T00:11:58Z",
+      "categoria": "afiches_eventos_terceros",
+      "ubicacion": null,
+      "caption": "",
+      "likes": 6,
+      "comentarios": 0,
+      "archivo_principal": "recursos/06_afiches_eventos_terceros/2022-07-10_afiche_dia_de_la_cueca_villarrica_Cfz6mG_LUBb.jpg"
+    },
+    {
+      "code": "CfhiVuIuPLU",
+      "tipo": "foto",
+      "fecha_iso": "2022-07-02T20:53:41Z",
+      "categoria": "taller_y_proceso_artesanal",
+      "ubicacion": null,
+      "caption": "taller, Panderos cuequeros..",
+      "likes": 17,
+      "comentarios": 0,
+      "archivo_principal": "recursos/03_taller_y_proceso_artesanal/2022-07-02_taller_taladro_panderos_sonajas_hojalata_CfhiVuIuPLU.jpg"
+    },
+    {
+      "code": "CffFn7pLOTp",
+      "tipo": "foto",
+      "fecha_iso": "2022-07-01T22:04:17Z",
+      "categoria": "primeros_planos_otros_instrumentos",
+      "ubicacion": null,
+      "caption": "",
+      "likes": 24,
+      "comentarios": 1,
+      "archivo_principal": "recursos/01_primeros_planos_productos/otros_instrumentos/2022-07-01_tambor_lenguetas_madera_violeta_CffFn7pLOTp.jpg"
+    },
+    {
+      "code": "CffFIXxr1T9",
+      "tipo": "foto",
+      "fecha_iso": "2022-07-01T21:59:59Z",
+      "categoria": "primeros_planos_kalimbas",
+      "ubicacion": null,
+      "caption": "",
+      "likes": 28,
+      "comentarios": 1,
+      "archivo_principal": "recursos/01_primeros_planos_productos/kalimbas/2022-07-01_kalimba_cuadrada_arbol_vida_sello_CffFIXxr1T9.jpg"
+    },
+    {
+      "code": "Cd9fBxvrFjT",
+      "tipo": "foto",
+      "fecha_iso": "2022-05-25T00:20:42Z",
+      "categoria": "primeros_planos_panderos",
+      "ubicacion": null,
+      "caption": "Panderos cuequeros",
+      "likes": 19,
+      "comentarios": 1,
+      "archivo_principal": "recursos/01_primeros_planos_productos/panderos_cuequeros/2022-05-25_panderos_cuequeros_apilados_madera_Cd9fBxvrFjT.jpg"
+    }
+  ]
+}
